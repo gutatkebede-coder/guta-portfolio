@@ -9,6 +9,7 @@ Each destination is a distinct route with shared navigation and footer:
 - Home (`/`)
 - About (`/about`)
 - Projects (`/projects`)
+- Mathematics Lab (`/lab`)
 - Honors (`/honors`)
 - Skills (`/skills`)
 - Research (`/research`)
