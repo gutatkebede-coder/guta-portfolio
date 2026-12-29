@@ -10,7 +10,7 @@ const Journey: React.FC = () => {
       <section className="page-intro">
         <p className="eyebrow">Journey</p>
         <h1>A timeline of education, leadership, and learning.</h1>
-        <p className="lead">From early curiosity about numbers to undergraduate study in information technology and AI, my path has been shaped by learning, service, and steady effort.</p>
+        <p className="lead">From my early curiosity about numbers to independent research and mathematics education, my path has been shaped by learning, service, and steady effort.</p>
       </section>
 
       <section className="timeline">

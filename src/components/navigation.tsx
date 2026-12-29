@@ -5,10 +5,10 @@ const navItems = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Projects', path: '/projects' },
+  { label: 'Honors', path: '/honors' },
   { label: 'Skills', path: '/skills' },
   { label: 'Research', path: '/research' },
   { label: 'Journey', path: '/journey' },
-  { label: 'Contact', path: '/contact' },
 ];
 
 const Navigation: React.FC = () => {
@@ -43,7 +43,7 @@ const Navigation: React.FC = () => {
             width="40"
             height="40"
           />
-          <span className="brand-name">GUTA TESHOME KEBEDE</span>
+          <span className="brand-name">GUTA TESHOME <span className="brand-sub">KEBEDE</span></span>
         </Link>
 
         <button

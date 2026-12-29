@@ -1,36 +1,33 @@
 export const profile = {
   name: 'Guta Teshome Kebede',
   brand: 'GTKA Intelligence',
-  role: 'Artificial Intelligence Engineering student',
-  institution: 'Shaggar Institute of Technology',
-  location: 'Ethiopia',
-  academicStage: 'Second-year undergraduate student',
-  academicFocus: 'Information Technology and Artificial Intelligence Engineering',
+  role: 'Mathematics, computation & research',
+  institution: 'Salale University Special Secondary School',
+  location: 'Fitche, Oromia, Ethiopia',
+  academicStage: 'Secondary school graduate, 2025',
+  academicFocus: 'Mathematics and scientific computing',
   introduction:
-    'I am an Artificial Intelligence Engineering student interested in how mathematics, computing, and responsible AI can come together to solve meaningful problems.',
-  mission:
-    'I hope to develop useful, safe, and accessible technology, while helping expand educational and technological opportunities in Ethiopia and beyond.',
+    'I explore how mathematical reasoning and computation can help us understand difficult problems, and how mathematics education can reach more students.',
+  mission: 'Make rigorous mathematics useful and accessible, especially in communities with limited educational resources.',
   biography: [
-    'I grew up in rural Ethiopia, where access to electricity, clean water, transportation, and nearby healthcare was limited. My family relied on small-scale farming, and I helped with practical responsibilities from an early age. I did not attend kindergarten before primary school.',
-    'One of my earliest connections to mathematics came from counting sheep with my brother. Numbers became a way to notice patterns and approach problems, and that curiosity continued through school.',
-    'I later moved to Fitche during a difficult period involving instability and family circumstances. I attended Selale University Special Secondary School and am now a second-year undergraduate at Shaggar Institute of Technology, studying in the information technology and AI field.',
-    'Mathematics gives me a way to reason carefully. AI and engineering give me ways to explore how that reasoning can become useful systems. I am especially interested in responsible technology: systems that are considered in terms of their reliability, human effects, environmental impact, and practical usefulness.',
+    'I grew up in rural Ethiopia. One of my earliest connections to mathematics came from counting sheep with my brother. That experience helped me see numbers as a way to notice patterns and ask questions.',
+    'I attended Salale University Special Secondary School in Fitche from September 2021 to June 2025. I graduated ranked first in my class of 57 and earned 100/100 in mathematics on Ethiopia’s national examination.',
+    'My interests extend from mathematical problem-solving and Olympiad preparation to scientific modeling, computation, and independent research. Through the Lucy Mathematics Club and Gada-Ethio Mathematics Olympiad, I have also worked to help other students discover mathematics.',
+    'I am especially interested in the interplay of pure and applied mathematics, education, and responsible technology.',
   ],
-  philosophy:
-    'I want technical work to be rigorous and useful, and I want the people affected by technology to remain part of the questions engineers ask.',
+  philosophy: 'I value careful reasoning, intellectual curiosity, and making mathematics accessible to others.',
   academicRecord: [
+    { label: 'Mathematics, national examination', value: '100/100' },
     { label: 'Ethiopian national examination', value: '537/600' },
-    { label: 'Mathematics', value: '100/100' },
-    { label: 'English', value: '91/100' },
-    { label: 'Physics', value: '91.67/100' },
-    { label: 'Chemistry', value: '95/100' },
-    { label: 'Biology', value: '91/100' },
-    { label: 'Recorded Scholastic Aptitude Test score', value: '68.33/100' },
-    {
-      label: 'Grade 12 regional model examination',
-      value: 'Top 3 overall in Oromia',
-    },
+    { label: 'Class rank', value: '1 / 57' },
+    { label: 'Secondary school GPA', value: '96.415/100' },
   ],
-  taekwondo:
-    'I hold a Taekwondo black belt and have experience assisting with coaching.',
+  taekwondo: 'I hold a Taekwondo black belt and have experience assisting with coaching.',
 };
+export const honors = [
+  { year: '2023', level: 'Continental', title: 'East African Mathematical Olympiad', detail: 'Third place in the final round.' },
+  { year: '2022', level: 'National', title: 'Ethiopian National Mathematics Olympiad', detail: 'First place; competition with 5,000 participants.' },
+  { year: '', level: 'National', title: 'National Medal, Ethiopian Ministry of Education', detail: 'Recognition for the Grade 12 national examination.' },
+  { year: '', level: 'Regional', title: 'Oromia Regional Academic Q&A Competition', detail: 'First place in a competition involving 42 boarding and special schools.' },
+  { year: '', level: 'National', title: 'National Conference Research Recognition', detail: 'Recognition for presenting original research at a national conference associated with the Ethiopian Prime Minister’s Office.' },
+];

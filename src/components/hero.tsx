@@ -1,194 +1,83 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { profile } from '../data/profile';
+import { profile, honors } from '../data/profile';
 import { projects } from '../data/projects';
 import { researchInterests } from '../data/research';
-import { skills } from '../data/skills';
-import { socialLinks } from '../data/social-links';
 
 const Hero: React.FC = () => {
   const featuredProjects = projects.filter((project) => project.featured);
-  const highlights = profile.academicRecord.filter(({ label }) =>
-    [
-      'Ethiopian national examination',
-      'Mathematics',
-      'Physics',
-      'Chemistry',
-      'Grade 12 regional model examination',
-    ].includes(label)
-  );
-
   return (
-    <main id="main-content" className="page">
+    <main id="main-content" className="page home-page">
       <section className="hero-section">
         <div className="hero-copy">
-          <p className="eyebrow">{profile.role} · {profile.institution}</p>
-          <p className="hero-name">{profile.name}</p>
-          <h1>Where mathematics meets intelligence and engineering.</h1>
+          <p className="eyebrow hero-kicker"><span className="kicker-dot" /> MATHEMATICS · RESEARCH · EDUCATION</p>
+          <h1>{profile.name}<span className="hero-period">.</span></h1>
+          <p className="hero-subtitle">Mathematical curiosity.<br/>Educational impact.</p>
           <p className="lead">{profile.introduction}</p>
-          <p className="hero-location">{profile.academicStage} <span aria-hidden="true">/</span> {profile.location}</p>
+          <p className="hero-location">Based in Ethiopia <span aria-hidden="true">/</span> {profile.academicStage}</p>
           <div className="button-row">
-            <Link to="/projects" className="cta-button">Explore My Projects</Link>
-            <Link to="/about" className="secondary-button">About Me</Link>
-            <Link to="/contact" className="secondary-button">Contact Me</Link>
-            <a
-              href={socialLinks.githubProfileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="secondary-button"
-            >
-              GitHub profile · @{socialLinks.githubUsername}
-            </a>
+            <Link to="/projects" className="cta-button">Explore my work <span aria-hidden="true">↗</span></Link>
+            <Link to="/about" className="secondary-button">About me</Link>
+            <Link to="/contact" className="secondary-button">Get in touch</Link>
           </div>
         </div>
-
         <div className="hero-profile">
-          <figure className="hero-profile-photo card">
-            <img
-              src="/profile-photo.png"
-              alt={`Profile portrait of ${profile.name}`}
-              width="785"
-              height="665"
-              loading="eager"
-            />
-            <figcaption>
-              <strong>{profile.name}</strong>
-              <span>{profile.role} · {profile.location}</span>
-            </figcaption>
+          <figure className="hero-profile-photo">
+            <img src="/profile-photo.png" alt={`Portrait of ${profile.name}`} width="785" height="665" loading="eager" />
+            <figcaption><strong>Guta Teshome Kebede</strong><span>Mathematics &amp; research · Ethiopia</span></figcaption>
           </figure>
-          <div className="hero-panel card" aria-label="Portfolio highlights">
-            <p className="panel-label">Selected highlights</p>
-            <div className="stats-grid">
-              {highlights.map((item) => (
-                <div key={item.label} className="stat-item">
-                  <span>{item.label}</span>
-                  <strong>{item.value}</strong>
-                </div>
-              ))}
-            </div>
-          </div>
+          <span className="photo-caption">01 / PERSONAL PORTFOLIO</span>
         </div>
       </section>
+      <section className="impact-strip" aria-label="Academic and community highlights">
+        <div className="impact-item"><strong>100<span>/100</span></strong><span>National mathematics exam</span></div>
+        <div className="impact-item"><strong>1<span>/57</span></strong><span>Secondary school class rank</span></div>
+        <div className="impact-item"><strong>4,500+</strong><span>Mathematics Olympiad participants</span></div>
+        <div className="impact-item"><strong>200</strong><span>Schools reached through Gada-Ethio</span></div>
+      </section>
 
-      <section className="stacked-section">
-        <div className="section-header compact">
-          <p className="eyebrow">Selected engineering experiences</p>
-          <h2>Work and exploration, presented with their actual status.</h2>
+      <section className="stacked-section feature-section">
+        <div className="section-header feature-header">
+          <div><p className="eyebrow">01 / SELECTED WORK</p><h2>Ideas in action.</h2></div>
+          <Link to="/projects" className="text-link">View all projects <span aria-hidden="true">↗</span></Link>
         </div>
-        <div className="card-grid two-up">
-          {featuredProjects.map((project) => (
-            <article className="card info-card" key={project.title}>
-              <div className="project-topline">
-                <span className="meta-chip">{project.category}</span>
-                <span className="status-badge">{project.status}</span>
-              </div>
+        <div className="card-grid three-up feature-cards">
+          {featuredProjects.map((project, idx) => (
+            <article className="card feature-card" key={project.title}>
+              <div className="feature-number" aria-hidden="true">0{idx + 1}</div>
+              <div className="project-topline"><span className="meta-chip">{project.category}</span><span className="status-badge">{project.status}</span></div>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
+              <p className="feature-contribution">{project.contribution}</p>
+              <Link to="/projects" className="text-link">Explore <span aria-hidden="true">↗</span></Link>
             </article>
           ))}
         </div>
-        <Link to="/projects" className="text-link">See project details <span aria-hidden="true">→</span></Link>
       </section>
 
-      <section className="stacked-section">
-        <div className="section-header compact">
-          <p className="eyebrow">A little about my path</p>
-          <h2>Learning shaped by mathematics, community, and persistence.</h2>
+      <section className="stacked-section honors-preview">
+        <div className="section-header feature-header">
+          <div><p className="eyebrow">02 / ACADEMIC DISTINCTIONS</p><h2>Milestones in mathematics.</h2></div>
+          <Link to="/honors" className="text-link">See all honors <span aria-hidden="true">↗</span></Link>
         </div>
-        <p className="body-copy home-story">{profile.biography[0]} {profile.biography[1]}</p>
-        <Link to="/about" className="text-link">Read my story <span aria-hidden="true">→</span></Link>
+        <div className="honor-list">
+          {honors.slice(0, 3).map((honor) => <article className="honor-row" key={honor.title}><span className="honor-year">{honor.year || honor.level}</span><div><h3>{honor.title}</h3><p>{honor.detail}</p></div><span className="honor-level">{honor.level}</span></article>)}
+        </div>
       </section>
 
-      <section className="stacked-section">
-        <div className="section-header compact">
-          <p className="eyebrow">Research interests</p>
-          <h2>Questions at the intersection of mathematics, AI, and society.</h2>
-        </div>
-        <div className="tag-list interest-tags">
-          {researchInterests.map((interest) => (
-            <span className="tag" key={interest.title}>{interest.title}</span>
-          ))}
-        </div>
-        <Link to="/research" className="text-link">Explore research interests <span aria-hidden="true">→</span></Link>
-      </section>
-
-      <section className="stacked-section">
-        <div className="section-header compact">
-          <p className="eyebrow">Learning and experience</p>
-          <h2>Technical foundations, communication, and collaboration.</h2>
-        </div>
+      <section className="stacked-section inquiry-section">
+        <div className="section-header"><p className="eyebrow">03 / RESEARCH DIRECTION</p><h2>Questions worth pursuing.</h2></div>
         <div className="card-grid two-up">
-          {skills.map((category) => (
-            <article className="card info-card" key={category.title}>
-              <h3>{category.title}</h3>
-              <div className="tag-list">
-                {category.items.slice(0, 3).map((item) => (
-                  <span className="tag" key={item.name}>{item.name}</span>
-                ))}
-              </div>
-            </article>
-          ))}
+          {researchInterests.map((topic) => <article className="card info-card inquiry-card" key={topic.title}><h3>{topic.title}</h3><p>{topic.description}</p></article>)}
         </div>
-        <Link to="/skills" className="text-link">View skills and learning areas <span aria-hidden="true">→</span></Link>
-      </section>
-
-      <section className="stacked-section">
-        <div className="section-header compact">
-          <p className="eyebrow">My focus</p>
-          <h2>Mathematics, AI, and useful engineering.</h2>
-        </div>
-
-        <div className="card-grid three-up">
-          <article className="info-card card">
-            <h3>Mathematics</h3>
-            <p>
-              I am drawn to the structure and rigor of mathematics, especially how it shapes reasoning, algorithms, and problem-solving.
-            </p>
-          </article>
-
-          <article className="info-card card">
-            <h3>AI and computation</h3>
-            <p>
-              I want to understand how intelligent systems learn, adapt, and support thoughtful decision-making in real situations.
-            </p>
-          </article>
-
-          <article className="info-card card">
-            <h3>Responsible engineering</h3>
-            <p>
-              My goal is to build technology that is useful, reliable, and grounded in real problems experienced by communities and students.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="stacked-section split-layout">
-        <div>
-          <div className="section-header compact">
-            <p className="eyebrow">Community and education</p>
-            <h2>Working with people, not just systems.</h2>
-          </div>
-          <p className="body-copy">
-            I have led mathematics outreach work, helped build a charity initiative around community support, and served as an IYMC Ambassador. These experiences have shaped how I think about learning, leadership, and the value of practical collaboration.
-          </p>
-          <Link to="/journey" className="text-link">More about community work <span aria-hidden="true">→</span></Link>
-        </div>
-
-        <div className="card callout-card">
-          <h3>Current direction</h3>
-          <p>
-            I am building a stronger foundation in AI engineering, data analysis, and research while continuing to learn how technology can be deployed responsibly for meaningful impact.
-          </p>
-        </div>
+        <Link to="/research" className="text-link">Explore my research interests <span aria-hidden="true">↗</span></Link>
       </section>
 
       <section className="stacked-section call-to-action-box">
-        <p className="eyebrow">Next steps</p>
-        <h2>{profile.mission}</h2>
-        <div className="button-row">
-          <Link to="/projects" className="cta-button">See my work</Link>
-          <Link to="/contact" className="secondary-button">Contact me</Link>
-        </div>
+        <p className="eyebrow">04 / LET'S CONNECT</p>
+        <h2>Mathematics becomes more powerful when we learn together.</h2>
+        <p>{profile.mission}</p>
+        <div className="button-row"><Link to="/contact" className="cta-button">Get in touch <span aria-hidden="true">↗</span></Link><Link to="/journey" className="secondary-button">My journey</Link></div>
       </section>
     </main>
   );

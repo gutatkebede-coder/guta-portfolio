@@ -7,7 +7,7 @@ const About: React.FC = () => {
     <main id="main-content" className="page">
       <section className="page-intro">
         <p className="eyebrow">About</p>
-        <h1>My first mathematics classroom had four legs.</h1>
+        <h1>A path shaped by mathematics.</h1>
         <p className="lead">
           {profile.academicStage} · {profile.academicFocus} · {profile.institution}, {profile.location}
         </p>
@@ -27,7 +27,7 @@ const About: React.FC = () => {
           <article className="card info-card">
             <span className="meta-chip">02 · Explore</span>
             <h3>Connect ideas to systems</h3>
-            <p>My studies in information technology and AI let me explore how computational ideas can be shaped into practical tools and learning experiences.</p>
+            <p>My independent interest in computing and AI lets me explore how computational ideas can be shaped into practical tools and learning experiences.</p>
           </article>
           <article className="card info-card">
             <span className="meta-chip">03 · Consider impact</span>
