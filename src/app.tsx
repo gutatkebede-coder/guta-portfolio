@@ -13,6 +13,7 @@ import Footer from './components/footer';
 import PageMeta from './components/page-meta';
 import ScrollToTop from './components/scroll-to-top';
 import CinematicBackground from './components/cinematic-background';
+import PortfolioAssistant from './components/portfolio-assistant';
 
 const NotFound: React.FC = () => (
   <main id="main-content" className="page page-centered">
@@ -46,6 +47,7 @@ const App = () => {
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
+        <PortfolioAssistant />
       </div>
     </BrowserRouter>
   );
