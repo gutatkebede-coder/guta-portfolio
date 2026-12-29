@@ -47,8 +47,8 @@ const CinematicBackground: React.FC = () => {
   return (
     <>
       <div className="cinematic-background" aria-hidden="true">
-        {allowedMotion && <video ref={videoRef} className="cinematic-video" autoPlay muted loop playsInline preload="none" poster="/cinematic-poster.jpg" aria-hidden="true">
-          <source src="/cinematic-math.mp4" type="video/mp4"/>
+        {allowedMotion && <video ref={videoRef} className="cinematic-video" autoPlay muted loop playsInline preload="none" poster="/cinematic-aurora.jpg" aria-hidden="true">
+          <source src="/cinematic-aurora.mp4" type="video/mp4"/>
         </video>}
         <div className="cinematic-veil"/>
       </div>
