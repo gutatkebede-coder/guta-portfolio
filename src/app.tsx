@@ -7,7 +7,6 @@ import Projects from './components/projects';
 import Skills from './components/skills';
 import Honors from './components/honors';
 import Research from './components/research';
-import MathLab from './components/math-lab';
 import Journey from './components/journey';
 import Contact from './components/contact';
 import Footer from './components/footer';
@@ -42,7 +41,6 @@ const App = () => {
           <Route path="/skills" element={<Skills />} />
           <Route path="/honors" element={<Honors />} />
           <Route path="/research" element={<Research />} />
-          <Route path="/lab" element={<MathLab />} />
           <Route path="/journey" element={<Journey />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
