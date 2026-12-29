@@ -14,6 +14,10 @@ const metadata: Record<string, { title: string; description: string }> = {
     title: 'Projects | Guta Teshome Kebede',
     description: 'Explore Guta Teshome Kebede’s mathematics initiatives, educational outreach, and independent STEM research.',
   },
+  '/lab': {
+    title: 'Interactive Mathematics Lab | Guta Teshome Kebede',
+    description: 'Explore Fourier series, linear transformations, and Monte Carlo probability through interactive mathematics demonstrations.',
+  },
   '/honors': {
     title: 'Honors | Guta Teshome Kebede',
     description: 'Academic distinctions and mathematics competition achievements.',
