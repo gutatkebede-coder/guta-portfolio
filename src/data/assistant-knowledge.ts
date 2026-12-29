@@ -169,7 +169,7 @@ export function answerPortfolioQuestion(question: string): AssistantAnswer {
     return { text: 'I only answer using information deliberately shared on this public website. I don’t provide private personal details. You may contact Guta directly if you have an appropriate question.', needsHandoff: true };
   }
   if (/^(?:who are you|what are you|what(?:'s| is) your name|are you guta)[!.?\s]*$/i.test(q)) {
-    return { text: 'I’m Guta’s automated portfolio guide, not Guta himself. I answer from the public information on this website and can help you contact him.' };
+    return { text: 'I’m Urji, Guta’s automated portfolio guide, not Guta himself. I answer from the public information on this website and can help you contact him.' };
   }
   if (/\b(?:how (?:can|do|may) i (?:contact|reach|email|message|connect|collaborate)|email (?:address|guta|him)|contact (?:guta|him)|send (?:guta|him) (?:a )?message|collaborat(?:e|ion) (?:with|inquiry|opportunity))\b/i.test(q)) return contactAnswer();
   const topic = topics.find(({ patterns }) => patterns.some((pattern) => pattern.test(q)));

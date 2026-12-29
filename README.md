@@ -76,3 +76,15 @@ The six owner-provided contact platforms and professional email are configured i
 ## GitHub repository
 
 The intended repository is `https://github.com/gutatkebede-coder/guta-portfolio`. Publishing requires GitHub authentication and confirmation that the remote history is compatible; do not force-push over existing commits.
+
+## Urji web answers (optional)
+
+Urji answers portfolio questions locally from public site data, without external API calls. Web Search is an opt-in mode. It is disabled until all of the following **server-only** Vercel environment variables are configured:
+
+- `TAVILY_API_KEY`: a dedicated free-plan Tavily key
+- `GROQ_API_KEY`: a dedicated free-plan Groq key
+- `URJI_WEB_ENABLED=true` only after confirming both providers are on free plans with billing disabled
+
+Never put API keys in the repository, client-side code, a VITE-prefixed variable, or a chat transcript. Add them in Vercel project settings, using sensitive environment variables, then redeploy. Basic Tavily Search (one call) returns up to three sources; Groq GPT-OSS 20B summarizes those excerpts and returns a brief answer alongside source links. Only the current general question leaves the browser; portfolio chat does not send questions to either service. Provider terms and free quotas apply. The process-local request throttling is supplementary, not a distributed hard usage cap. Keep paid billing disabled to prevent overage charges. If provider quotas run out, Urji displays an unavailable message and the original portfolio chat continues to work. Disable the web feature at any time by setting the enabled variable to false and redeploying.
+
+Run non-network tests with `node scripts/test-portfolio-assistant.mjs` and `node scripts/test-urji-web.mjs`.
