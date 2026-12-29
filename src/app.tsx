@@ -12,6 +12,7 @@ import Contact from './components/contact';
 import Footer from './components/footer';
 import PageMeta from './components/page-meta';
 import ScrollToTop from './components/scroll-to-top';
+import CinematicBackground from './components/cinematic-background';
 
 const NotFound: React.FC = () => (
   <main id="main-content" className="page page-centered">
@@ -28,6 +29,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <div className="site-shell">
+        <CinematicBackground />
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <PageMeta />
         <ScrollToTop />

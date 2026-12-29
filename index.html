@@ -12,7 +12,7 @@
           const savedTheme = localStorage.getItem('gtka-theme');
           const savedExperience = localStorage.getItem('gtka-experience');
           if (['light', 'night', 'system'].includes(savedTheme)) theme = savedTheme;
-          if (['classic', 'interactive', 'animated'].includes(savedExperience)) experience = savedExperience;
+          if (['classic', 'interactive', 'animated', 'cinematic'].includes(savedExperience)) experience = savedExperience;
         } catch { /* default to system preferences */ }
         const resolved = theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light') : theme;
         document.documentElement.dataset.theme = resolved;
