@@ -1,6 +1,6 @@
 # GTKA Intelligence Portfolio
 
-A responsive, seven-page portfolio for Guta Teshome Kebede, an Artificial Intelligence Engineering student at Shaggar Institute of Technology in Ethiopia. The site uses React, TypeScript, React Router, Vite, and custom CSS.
+A responsive academic portfolio for Guta Teshome Kebede, focused on mathematics, scientific computation, and mathematics education. The site uses React, TypeScript, React Router, Vite, and custom CSS.
 
 ## Routes
 
@@ -9,6 +9,7 @@ Each destination is a distinct route with shared navigation and footer:
 - Home (`/`)
 - About (`/about`)
 - Projects (`/projects`)
+- Honors (`/honors`)
 - Skills (`/skills`)
 - Research (`/research`)
 - Journey (`/journey`)
@@ -60,18 +61,18 @@ The contact form does not report success unless the configured service confirms 
 3. Set `VITE_CONTACT_FORM_ENDPOINT` to the real endpoint, for example `https://formspree.io/f/your-form-id`.
 4. Restart the development server or rebuild the site.
 
-Without a real endpoint the form explains that delivery is not configured. Do not commit `.env.local`.
+Without a real endpoint the form is hidden; all six direct contact options remain available. Do not commit `.env.local`.
 
 ## Build and deployment
 
 The output of `npm run build` is written to `dist/`. `vercel.json` configures the Vite output and rewrites direct route requests to the SPA entry point. The local development and preview servers bind to `127.0.0.1`. Add a canonical URL only after a real production domain has been selected.
 
-The Vite project is prepared for Vercel, but no production deployment has been created or verified. Connect the intended GitHub repository to Vercel, use `npm run build` as the build command and `dist` as the output directory, and configure `VITE_CONTACT_FORM_ENDPOINT` in the Vercel project settings if contact-form delivery is enabled. `vercel.json` provides the SPA rewrite for direct visits to the portfolio routes.
+The existing portfolio targets https://guta-portfolio.vercel.app. Use the intended GitHub repository with Vercel, use `npm run build` as the build command and `dist` as the output directory, and configure `VITE_CONTACT_FORM_ENDPOINT` in the Vercel project settings if contact-form delivery is enabled. `vercel.json` provides the SPA rewrite for direct visits to the portfolio routes.
 
 ## Contact verification
 
-The GitHub username supplied for this portfolio is `gutatkebede-coder`; the profile link is configured in `src/data/social-links.ts`.
+The six owner-provided contact platforms and professional email are configured in `src/data/social-links.ts`.
 
 ## GitHub repository
 
-The intended repository is `https://github.com/gutatkebede-coder/guta-teshome-portfolio`. Publishing requires GitHub authentication and confirmation that the remote history is compatible; do not force-push over existing commits.
+The intended repository is `https://github.com/gutatkebede-coder/guta-portfolio`. Publishing requires GitHub authentication and confirmation that the remote history is compatible; do not force-push over existing commits.

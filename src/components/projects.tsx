@@ -25,8 +25,8 @@ const Projects: React.FC = () => {
     <main id="main-content" className="page">
       <section className="page-intro">
         <p className="eyebrow">Projects</p>
-        <h1>Practical engineering work and learning in progress.</h1>
-        <p className="lead">A considered record of educational resources, technical explorations, and team experience. Each entry is labeled according to what is known and what is still being learned.</p>
+        <h1>Selected work & projects.</h1>
+        <p className="lead">Mathematics education, scientific research, and outreach. Each entry describes my role and current project status.</p>
       </section>
 
       <p className="results-count" role="status">

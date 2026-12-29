@@ -2,7 +2,7 @@
   "name": "gtka-portfolio",
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal portfolio website for Guta Teshome Kebede, showcasing projects, skills, and research interests in AI Engineering.",
+  "description": "Personal portfolio website for Guta Teshome Kebede, showcasing mathematics, research, education, projects, and academic achievements.",
   "main": "src/main.tsx",
   "scripts": {
     "dev": "vite --host 127.0.0.1",

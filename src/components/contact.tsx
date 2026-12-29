@@ -1,6 +1,7 @@
 import React, { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { socialLinks } from '../data/social-links';
+import { contactLinks } from '../data/social-links';
+import { SocialIcon } from './social-icon';
 
 type SubmissionState = 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured';
 
@@ -60,15 +61,25 @@ const Contact: React.FC = () => {
         <p className="body-copy">
           I am interested in conversations about AI engineering, mathematics, scientific research, student learning, responsible technology, and practical projects with real-world value.
         </p>
-        <p className="contact-prompt">Use the form below to introduce yourself and share what you would like to discuss.</p>
+        <p className="contact-prompt">Choose the best way to reach me or explore my work.</p>
 
-        {socialLinks.email && (
-          <p>Email: <a href={`mailto:${socialLinks.email}`}>{socialLinks.email}</a></p>
-        )}
-        {socialLinks.linkedIn && (
-          <p><a href={socialLinks.linkedIn} target="_blank" rel="noreferrer">LinkedIn profile</a></p>
-        )}
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <div className="contact-grid" aria-label="Contact and social profiles">
+          {contactLinks.map(({ platform, label, handle, url, description }) => (
+            <a key={platform} className="contact-link-card" href={url}
+              target={platform === 'gmail' ? undefined : '_blank'}
+              rel={platform === 'gmail' ? undefined : 'noopener noreferrer'}>
+              <span className="social-icon"><SocialIcon platform={platform} /></span>
+              <span className="contact-link-content">
+                <strong>{label}</strong>
+                <span className="contact-handle">{handle}</span>
+                <span className="contact-description">{description}</span>
+              </span>
+              <span className="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+
+        {endpoint && <form className="contact-form" onSubmit={handleSubmit}>
           <label>
             Your name
             <input name="name" type="text" autoComplete="name" maxLength={100} placeholder="e.g. Hana Bekele" required />
@@ -90,21 +101,10 @@ const Contact: React.FC = () => {
           </button>
           <p className="form-status" role="status" aria-live="polite">
             {submissionState === 'success' && 'Your message was sent successfully.'}
-            {submissionState === 'unconfigured' && 'The message form is not connected yet. Use the GitHub profile link below, or configure the Formspree endpoint to enable delivery.'}
+            {submissionState === 'unconfigured' && 'The message form is not connected yet. Use the email address or social profiles above.'}
             {submissionState === 'error' && errorMessage}
           </p>
-        </form>
-
-        <div className="link-stack">
-          <a
-            href={socialLinks.githubProfileUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="cta-button"
-          >
-            Visit GitHub · @{socialLinks.githubUsername}
-          </a>
-        </div>
+        </form>}
 
         <p className="note-text">Please do not include passwords, financial information, or other sensitive personal details in your message.</p>
       </section>

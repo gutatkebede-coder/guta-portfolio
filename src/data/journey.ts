@@ -1,42 +1,8 @@
 export const milestones = [
-  {
-    period: 'Early education',
-    description:
-      'I grew up in rural Ethiopia. Counting sheep with my brother was one of my earliest connections to mathematics.',
-  },
-  {
-    period: 'Secondary school',
-    description:
-      'I attended Selale University Special Secondary School while developing my interest in mathematics and scientific study.',
-  },
-  {
-    period: 'National examination',
-    description:
-      'I recorded 537/600 in the Ethiopian national examination, including 100/100 in mathematics.',
-  },
-  {
-    period: 'Grade 12 model examination',
-    description:
-      'I ranked among the top three students overall in Oromia on a regional Grade 12 model examination.',
-  },
-  {
-    period: 'Mathematics Club',
-    description:
-      'I founded and led the Mathematics Club for three years, growing participation from approximately 68 to 220 members.',
-  },
-  {
-    period: 'Charity Club and community service',
-    description:
-      'I helped co-found and lead a Charity Club with a biology teacher. It grew to approximately 180 members and supported approximately 67 mothers and rural children.',
-  },
-  {
-    period: 'IYMC Ambassador',
-    description:
-      'I served as an International Youth Math Challenge Ambassador, promoting mathematics participation and educational opportunities. My record includes Top 4 worldwide Newcomer Ambassador recognition.',
-  },
-  {
-    period: 'Shaggar Institute of Technology',
-    description:
-      'I am a second-year undergraduate student at Shaggar Institute of Technology, studying in the information technology and artificial intelligence field.',
-  },
+  { period: 'Early education', description: 'Growing up in rural Ethiopia, counting sheep with my brother was one of my first connections to mathematics.' },
+  { period: '2021–2025', description: 'Studied at Salale University Special Secondary School in Fitche; founded and led Lucy Mathematics Club.' },
+  { period: '2022', description: 'First place, Ethiopian National Mathematics Olympiad.' },
+  { period: '2023', description: 'Third place in the final round of the East African Mathematical Olympiad.' },
+  { period: '2025', description: 'Graduated from secondary school, ranked first in a class of 57; earned 537/600 on the national examination, including 100/100 in mathematics.' },
+  { period: 'Independent work', description: 'Continued developing mathematical research interests, competition materials and educational outreach through Gada-Ethio Mathematics Olympiad and IYMC.' },
 ];

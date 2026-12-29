@@ -1,7 +1,7 @@
 export type PortfolioProject = {
   title: string;
   category: string;
-  status: 'Exploration' | 'Team experience' | 'Learning' | 'Planned' | 'Completed';
+  status: 'Exploration' | 'Team experience' | 'Learning' | 'Planned' | 'Completed' | 'Ongoing';
   description: string;
   contribution: string;
   technologies: string[];
@@ -9,57 +9,51 @@ export type PortfolioProject = {
   liveDemoUrl?: string;
   featured: boolean;
 };
-
 export const projects: PortfolioProject[] = [
   {
-    title: 'Smart Water Detector',
-    category: 'Engineering exploration',
-    status: 'Exploration',
-    description:
-      'A water-related sensing and monitoring project area I have worked on or explored. The implementation details available to me are limited, so I am not presenting it as a completed product.',
-    contribution:
-      'My specific implementation contribution has not been documented in the available project materials.',
-    technologies: [],
+    title: 'Gada-Ethio Mathematics Olympiad',
+    category: 'Mathematics education',
+    status: 'Ongoing',
+    description: 'A national mathematics competition initiative spanning two editions, reaching 4,500+ students from 200 schools.',
+    contribution: 'Co-founder and president; authored Olympiad-style questions, scoring rubrics, and training materials.',
+    technologies: ['Problem design', 'Competition leadership', 'Mathematics'],
     featured: true,
   },
   {
-    title: 'Student dormitory solar-energy collaboration',
-    category: 'Engineering teamwork',
-    status: 'Team experience',
-    description:
-      'I participated in a five-person student team exploring solar energy for student accommodation. Available information does not confirm a completed installation or technical specification.',
-    contribution: 'Participated as one member of a five-person team.',
-    technologies: [],
+    title: 'Independent STEM Research',
+    category: 'Scientific research',
+    status: 'Ongoing',
+    description: 'Independent explorations in renewable energy, physics, chemistry, mathematical modeling, and simulation.',
+    contribution: 'Developed research papers, models and simulations; presented original research at a national conference.',
+    technologies: ['Mathematical modeling', 'Scientific inquiry', 'Simulation'],
     featured: true,
   },
   {
-    title: 'Mathematics and English study handbooks',
-    category: 'Educational resources',
+    title: 'Lucy Mathematics Club',
+    category: 'Mathematics education',
     status: 'Completed',
-    description:
-      'I developed mathematics and English study handbooks to support fellow students. The handbook files are not currently available in this portfolio.',
-    contribution: 'Developed mathematics and English study handbooks for fellow students.',
-    technologies: [],
+    description: 'A school mathematics community built around peer-led problem solving, competitions, and professor seminars.',
+    contribution: 'Founder and president; developed supplementary mathematical learning resources with peers.',
+    technologies: ['Peer teaching', 'Olympiad preparation', 'Educational outreach'],
+    featured: true,
+  },
+  {
+    title: 'International Youth Math Challenge',
+    category: 'Educational outreach',
+    status: 'Ongoing',
+    description: 'Mathematics outreach in Ethiopia through the International Youth Math Challenge.',
+    contribution: 'Ambassador; organized information sessions, promoted participation, and mentored students.',
+    technologies: ['Mentorship', 'Outreach', 'Mathematics'],
     featured: false,
   },
   {
     title: 'GTKA Intelligence',
-    category: 'Personal brand',
+    category: 'Personal portfolio',
     status: 'Completed',
-    description:
-      'My personal portfolio and technology identity. This entry describes the brand and portfolio only; it does not claim that a separate AI assistant has been built.',
-    contribution: 'Personal portfolio and identity.',
+    description: 'A responsive academic portfolio for my mathematics, research, and educational work.',
+    contribution: 'Personal portfolio and identity; the site is not a separate AI product.',
     technologies: ['React', 'TypeScript', 'Vite'],
-    featured: false,
-  },
-  {
-    title: 'Python and AI learning projects',
-    category: 'Programming and AI',
-    status: 'Planned',
-    description:
-      'A place to share future programming and AI experiments when there is verified implementation evidence to describe.',
-    contribution: 'Future learning direction; no project implementation is claimed here.',
-    technologies: [],
+    repositoryUrl: 'https://github.com/gutatkebede-coder/guta-portfolio',
     featured: false,
   },
 ];

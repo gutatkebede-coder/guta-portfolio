@@ -1,26 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#64B5FF" />
-      <stop offset="1" stop-color="#8B7CFF" />
-    </linearGradient>
-    <radialGradient id="light" cx="85%" cy="5%" r="80%">
-      <stop offset="0" stop-color="#1a3151" />
-      <stop offset="1" stop-color="#080B12" />
-    </radialGradient>
-    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
-      <path d="M42 0H0V42" fill="none" stroke="#253147" stroke-width="1" opacity=".45" />
-    </pattern>
-  </defs>
-  <rect width="1200" height="630" fill="url(#light)" />
-  <rect width="1200" height="630" fill="url(#grid)" opacity=".45" />
-  <circle cx="1000" cy="320" r="180" fill="none" stroke="#64B5FF" stroke-width="1.5" opacity=".24" />
-  <circle cx="1000" cy="320" r="126" fill="none" stroke="#8B7CFF" stroke-width="1.5" opacity=".35" />
-  <circle cx="1000" cy="320" r="72" fill="none" stroke="url(#accent)" stroke-width="2" opacity=".75" />
-  <circle cx="1000" cy="320" r="5" fill="#64B5FF" />
-  <text x="104" y="180" fill="#64B5FF" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="5">GTKA INTELLIGENCE</text>
-  <text x="100" y="292" fill="#F3F6FC" font-family="Arial, sans-serif" font-size="58" font-weight="700">Guta Teshome Kebede</text>
-  <text x="104" y="355" fill="#A5B1C5" font-family="Arial, sans-serif" font-size="26">Artificial Intelligence Engineering student</text>
-  <text x="104" y="404" fill="#A5B1C5" font-family="Arial, sans-serif" font-size="22">Mathematics · Computation · Responsible AI</text>
-  <rect x="104" y="455" width="84" height="4" rx="2" fill="url(#accent)" />
+ <rect width="1200" height="630" fill="#142b3b"/>
+ <g fill="none" stroke="#6c9e9e" opacity=".55">
+   <circle cx="1045" cy="315" r="190"/><circle cx="1045" cy="315" r="140"/><circle cx="1045" cy="315" r="90"/>
+   <path d="M855 315h380M1045 125v380"/>
+ </g>
+ <rect x="90" y="115" width="70" height="5" fill="#b08b42"/>
+ <text x="90" y="174" fill="#bdd5d5" font-size="21" font-family="Arial,sans-serif" letter-spacing="4">ACADEMIC PORTFOLIO</text>
+ <text x="90" y="274" fill="#fff" font-size="66" font-family="Georgia,serif">Guta Teshome</text>
+ <text x="90" y="350" fill="#fff" font-size="66" font-family="Georgia,serif">Kebede</text>
+ <text x="90" y="422" fill="#bdd5d5" font-size="27" font-family="Arial,sans-serif">Mathematics · Research · Education</text>
+ <text x="90" y="500" fill="#f3f1e8" font-size="20" font-family="Arial,sans-serif">ETHIOPIA</text>
 </svg>

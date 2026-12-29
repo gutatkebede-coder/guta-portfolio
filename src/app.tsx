@@ -5,6 +5,7 @@ import Hero from './components/hero';
 import About from './components/about';
 import Projects from './components/projects';
 import Skills from './components/skills';
+import Honors from './components/honors';
 import Research from './components/research';
 import Journey from './components/journey';
 import Contact from './components/contact';
@@ -36,6 +37,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/skills" element={<Skills />} />
+          <Route path="/honors" element={<Honors />} />
           <Route path="/research" element={<Research />} />
           <Route path="/journey" element={<Journey />} />
           <Route path="/contact" element={<Contact />} />

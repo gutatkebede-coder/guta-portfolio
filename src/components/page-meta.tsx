@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 const metadata: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'GTKA Intelligence | Guta Teshome Kebede',
-    description: 'Guta Teshome Kebede is an Artificial Intelligence Engineering student interested in mathematics, computing, and responsible AI.',
+    description: 'Guta Teshome Kebede explores mathematics, scientific computation, and mathematics education.',
   },
   '/about': {
     title: 'About | GTKA Intelligence',
@@ -13,6 +13,10 @@ const metadata: Record<string, { title: string; description: string }> = {
   '/projects': {
     title: 'Projects | GTKA Intelligence',
     description: 'Explore documented engineering experiences and project explorations by Guta Teshome Kebede.',
+  },
+  '/honors': {
+    title: 'Honors | Guta Teshome Kebede',
+    description: 'Academic distinctions and mathematics competition achievements.',
   },
   '/skills': {
     title: 'Skills | GTKA Intelligence',

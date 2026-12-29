@@ -1,14 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { literatureReviews, researchInterests, researchQuestions, researchEntries } from '../data/research';
+import { researchInterests, researchQuestions, researchEntries } from '../data/research';
 
 const Research: React.FC = () => {
   return (
     <main id="main-content" className="page">
       <section className="page-intro">
         <p className="eyebrow">Research</p>
-        <h1>Exploring mathematics, AI, and meaningful scientific questions.</h1>
-        <p className="lead">My interests are still developing. I use research as a way to understand evidence, connect ideas across fields, and ask how technology can be useful and responsible in real contexts.</p>
+        <h1>Exploring mathematics and scientific questions.</h1>
+        <p className="lead">My interests span mathematical modeling, uncertainty, scientific computation, and accessible mathematics education.</p>
       </section>
 
       <section className="card-grid two-up">
@@ -42,37 +42,22 @@ const Research: React.FC = () => {
         </div>
       </section>
 
+
       <section className="stacked-section">
-        <div className="section-header compact">
-          <p className="eyebrow">Research-related academic work</p>
-          <h3>I have completed five literature reviews across different scientific areas.</h3>
+        <div className="section-header">
+          <p className="eyebrow">Research portfolio</p>
+          <h2>Selected research directions and work.</h2>
         </div>
-
-        <ul className="list-stack">
-          {literatureReviews.map((item) => (
-            <li key={item} className="list-item card">{item}</li>
+        <div className="card-grid two-up">
+          {researchEntries.map((entry) => (
+            <article className="info-card card" key={entry.title}>
+              <span className="meta-chip">{entry.status}</span>
+              <h3>{entry.title}</h3>
+              <p>{entry.description}</p>
+              {entry.url && <a href={entry.url} target="_blank" rel="noreferrer" className="text-link">Read more ↗</a>}
+            </article>
           ))}
-        </ul>
-      </section>
-
-      <section className="stacked-section">
-        <details className="card expandable">
-          <summary>Research projects, publications, preprints, and notes</summary>
-          {researchEntries.length > 0 ? (
-            <div className="card-grid two-up details-content">
-              {researchEntries.map((entry) => (
-                <article className="info-card card" key={entry.title}>
-                  <span className="meta-chip">{entry.status}</span>
-                  <h3>{entry.title}</h3>
-                  <p>{entry.description}</p>
-                  {entry.url && <a href={entry.url} target="_blank" rel="noreferrer">Read more</a>}
-                </article>
-              ))}
-            </div>
-          ) : (
-            <p className="details-content">There are no public research projects, publications, preprints, or research notes to list at this time. New entries can be added in <code>src/data/research.ts</code>.</p>
-          )}
-        </details>
+        </div>
       </section>
 
       <section className="stacked-section">

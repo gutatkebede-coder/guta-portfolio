@@ -8,16 +8,16 @@ export const skills: SkillCategory[] = [
     title: 'Programming and software development',
     items: [
       { name: 'Python', level: 'Developing through technical training' },
-      { name: 'Android development', level: 'Technical training' },
+      { name: 'Android development', level: 'Learning and practice' },
       { name: 'Git and GitHub', level: 'Learning and using' },
     ],
   },
   {
     title: 'Artificial intelligence and data',
     items: [
-      { name: 'Artificial intelligence foundations', level: 'Technical training' },
+      { name: 'Artificial intelligence foundations', level: 'Learning and practice' },
       { name: 'Machine learning fundamentals', level: 'Learning area' },
-      { name: 'Data analysis', level: 'Technical training' },
+      { name: 'Data analysis', level: 'Learning and practice' },
       { name: 'AI safety and responsible AI', level: 'Research interest' },
     ],
   },
@@ -34,7 +34,7 @@ export const skills: SkillCategory[] = [
     items: [
       { name: 'Mathematics education and peer support', level: 'Club leadership' },
       { name: 'Community service', level: 'Leadership experience' },
-      { name: 'Team collaboration', level: 'Student engineering team' },
+      { name: 'Team collaboration', level: 'Mathematics initiatives' },
       { name: 'Educational outreach', level: 'IYMC Ambassador experience' },
     ],
   },
