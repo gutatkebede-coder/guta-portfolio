@@ -36,24 +36,6 @@ const Hero: React.FC = () => {
         <div className="impact-item"><strong>200</strong><span>Schools reached through Gada-Ethio</span></div>
       </section>
 
-      <section className="stacked-section explore-lab card">
-        <div>
-          <p className="eyebrow">Interactive mathematics lab</p>
-          <h2>Make the mathematics move.</h2>
-          <p className="body-copy">Discover how Fourier series approximate waves, matrices transform space, and random samples estimate π. Change the parameters and see the results in real time.</p>
-          <Link to="/lab" className="cta-button">Launch Mathematics Lab <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className="lab-motif" aria-hidden="true">
-          <svg viewBox="0 0 320 190">
-            {Array.from({length:9},(_,i)=><path key={'x'+i} className="gridline" d={`M${i*40} 0v190`}/>)}
-            {Array.from({length:6},(_,i)=><path key={'y'+i} className="gridline" d={`M0 ${i*38}h320`}/>)}
-            <path d="M0 95H320M160 0V190" stroke="currentColor" opacity=".35" fill="none"/>
-            <path className="curve accent-curve" d={Array.from({length:321},(_,i)=>(i===0?'M':'L')+i+' '+(95-56*Math.sin(i/25))).join(' ')}/>
-            <path className="curve" d={Array.from({length:321},(_,i)=>(i===0?'M':'L')+i+' '+(95-42*(Math.sin(i/25)+Math.sin(3*i/25)/3+Math.sin(5*i/25)/5))).join(' ')}/>
-          </svg>
-        </div>
-      </section>
-
       <section className="stacked-section feature-section">
         <div className="section-header feature-header">
           <div><p className="eyebrow">01 / SELECTED WORK</p><h2>Ideas in action.</h2></div>
