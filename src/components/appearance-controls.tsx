@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 type Theme = 'light' | 'night' | 'system';
-type Experience = 'classic' | 'interactive' | 'animated';
+type Experience = 'classic' | 'interactive' | 'animated' | 'cinematic';
 
 const themes: { value: Theme; label: string; description: string }[] = [
   { value: 'light', label: 'Light', description: 'Clean ivory and navy' },
@@ -12,6 +12,7 @@ const experiences: { value: Experience; label: string; description: string }[] =
   { value: 'classic', label: 'Classic', description: 'Calm, static reading' },
   { value: 'interactive', label: 'Interactive', description: 'Responsive cards and detail' },
   { value: 'animated', label: 'Animated', description: 'Gentle entrances and motion' },
+  { value: 'cinematic', label: 'Cinematic', description: 'Silent mathematical video background' },
 ];
 
 function readPreference<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
@@ -32,7 +33,7 @@ const ThemeIcon: React.FC<{ theme: Theme }> = ({ theme }) => (
 
 const AppearanceControls: React.FC = () => {
   const [theme, setTheme] = useState<Theme>(() => readPreference('gtka-theme', ['light', 'night', 'system'], 'system'));
-  const [experience, setExperience] = useState<Experience>(() => readPreference('gtka-experience', ['classic', 'interactive', 'animated'], 'interactive'));
+  const [experience, setExperience] = useState<Experience>(() => readPreference('gtka-experience', ['classic', 'interactive', 'animated', 'cinematic'], 'interactive'));
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
