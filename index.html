@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Official portfolio of Guta Teshome Kebede (Urji), an Ethiopian mathematics enthusiast and independent STEM researcher, featuring Olympiad achievements, research, and educational outreach.">
     <meta name="theme-color" content="#f7f8f6">
+    <script>
+      (() => {
+        let theme = 'system', experience = 'interactive';
+        try {
+          const savedTheme = localStorage.getItem('gtka-theme');
+          const savedExperience = localStorage.getItem('gtka-experience');
+          if (['light', 'night', 'system'].includes(savedTheme)) theme = savedTheme;
+          if (['classic', 'interactive', 'animated'].includes(savedExperience)) experience = savedExperience;
+        } catch { /* default to system preferences */ }
+        const resolved = theme === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light') : theme;
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.experience = experience;
+        document.querySelector('meta[name="theme-color"]').content = resolved === 'night' ? '#101b26' : '#f7f8f6';
+      })();
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Guta Teshome Kebede">
     <meta property="og:title" content="Guta Teshome Kebede | Mathematics, Research &amp; Education">
