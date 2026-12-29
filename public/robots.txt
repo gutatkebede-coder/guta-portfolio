@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://guta-portfolio.vercel.app/sitemap.xml
+Sitemap: https://gutateshome.vercel.app/sitemap.xml

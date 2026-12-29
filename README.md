@@ -67,7 +67,7 @@ Without a real endpoint the form is hidden; all six direct contact options remai
 
 The output of `npm run build` is written to `dist/`. `vercel.json` configures the Vite output and rewrites direct route requests to the SPA entry point. The local development and preview servers bind to `127.0.0.1`. Add a canonical URL only after a real production domain has been selected.
 
-The existing portfolio targets https://guta-portfolio.vercel.app. Use the intended GitHub repository with Vercel, use `npm run build` as the build command and `dist` as the output directory, and configure `VITE_CONTACT_FORM_ENDPOINT` in the Vercel project settings if contact-form delivery is enabled. `vercel.json` provides the SPA rewrite for direct visits to the portfolio routes.
+The preferred public portfolio URL is https://gutateshome.vercel.app; the original https://guta-portfolio.vercel.app remains an active alias. Use the intended GitHub repository with Vercel, use `npm run build` as the build command and `dist` as the output directory, and configure `VITE_CONTACT_FORM_ENDPOINT` in the Vercel project settings if contact-form delivery is enabled. `vercel.json` provides the SPA rewrite for direct visits to the portfolio routes.
 
 ## Contact verification
 
