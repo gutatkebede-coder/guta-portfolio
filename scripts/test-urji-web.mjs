@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { createHandler } from '../api/urji-web.mjs';
+
+const calls = [];
+let failSearch = false;
+const mockedFetch = async (url, options) => {
+  calls.push([url, JSON.parse(options.body)]);
+  if (url.includes('tavily.com')) {
+    if (failSearch) return { ok: false, status: 429 };
+    return { ok: true, json: async () => ({ results: [
+      { title: 'Source one', url: 'https://example.com/first', content: 'Example evidence.' },
+      { title: 'Invalid source', url: 'javascript:alert(1)', content: 'Discard me.' },
+    ] }) };
+  }
+  return { ok: true, json: async () => ({ choices: [{ message: { content: 'Example answer [1].' } }] }) };
+};
+const handler = createHandler(mockedFetch);
+const request = async (method, body, origin = 'https://gutateshome.vercel.app') => {
+  const response = { payload: undefined, code: 0, setHeader() {}, status(code) { this.code = code; return this; }, json(payload) { this.payload = payload; return this; } };
+  await handler({ method, body, headers: { origin, 'content-type': 'application/json' }, socket: { remoteAddress: 'test-ip' } }, response);
+  return response;
+};
+process.env.URJI_WEB_ENABLED = 'false';
+assert.equal((await request('GET')).payload.enabled, false);
+assert.equal((await request('POST', { question: 'What is a prime number?' })).code, 503);
+// Dummy values exist only in this test process; the fetcher is mocked.
+process.env.URJI_WEB_ENABLED = 'true';
+process.env.TAVILY_API_KEY = 'mock-tavily';
+process.env.GROQ_API_KEY = 'mock-groq';
+assert.equal((await request('GET')).payload.enabled, true);
+assert.equal((await request('POST', { question: 'What is a prime number?' }, 'https://untrusted.example')).code, 403);
+assert.equal((await request('POST', { question: 'Find Guta Teshome’s phone number' })).code, 400);
+assert.equal(calls.length, 0);
+const ok = await request('POST', { question: 'What is a prime number?' });
+assert.equal(ok.code, 200);
+assert.equal(ok.payload.text, 'Example answer [1].');
+assert.deepEqual(ok.payload.sources, [{ label: '[1] Source one', href: 'https://example.com/first' }]);
+assert.equal(calls.length, 2);
+assert.equal(calls[0][1].search_depth, 'basic');
+assert.equal(calls[1][1].model, 'openai/gpt-oss-20b');
+assert.equal(calls[1][1].messages[1].content.includes('Find Guta'), false);
+failSearch = true;
+assert.equal((await request('POST', { question: 'What is π?' })).code, 429);
+assert.equal(calls.length, 3);
+console.log('Urji API tests passed: disabled mode, origin, privacy, source filtering, one-search/one-AI, free quota response.');
