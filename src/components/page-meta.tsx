@@ -65,7 +65,7 @@ const PageMeta: React.FC = () => {
     setMeta('property', 'og:description', description.content);
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (page) {
-      const href = new URL(pathname, 'https://guta-portfolio.vercel.app').href;
+      const href = new URL(pathname, 'https://gutateshome.vercel.app').href;
       const link = canonical ?? document.createElement('link');
       link.rel = 'canonical';
       link.href = href;
