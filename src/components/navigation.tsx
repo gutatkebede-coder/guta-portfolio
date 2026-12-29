@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import AppearanceControls from './appearance-controls';
 
 const navItems = [
   { label: 'Home', path: '/' },
@@ -46,19 +47,22 @@ const Navigation: React.FC = () => {
           <span className="brand-name">GUTA TESHOME <span className="brand-sub">KEBEDE</span></span>
         </Link>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="nav-toggle"
-          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-          aria-controls="primary-navigation"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((current) => !current)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className="header-actions">
+          <AppearanceControls />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            aria-controls="primary-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((current) => !current)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
 
         <div className={`nav-panel ${menuOpen ? 'is-open' : ''}`}>
           <nav id="primary-navigation" aria-label="Primary navigation" className="nav-links">
