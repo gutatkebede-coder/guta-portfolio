@@ -38,7 +38,18 @@ export function renderPortfolioSelection(raw) {
   return {text:text+(selected?.insufficient===true?'\n\nThe public portfolio does not contain enough information to answer the rest of this question.':''),sources:[...links.values()],kind:'portfolio',needsHandoff:handoff};
 }
 
+// A word/name can be a language question even when it matches the owner or
+// assistant's name. Keep personal factual questions in the protected route.
+export function isNameLanguageQuestion(question) {
+  const q = question.trim().replace(/[’‘]/g,"'");
+  return /\b(?:meaning|definition|origin|etymology|pronunciation|translation)\s+(?:of\s+)?(?:the\s+)?(?:name|word|term)\s*['"]?(?:guta|guutaa|urji|urjii)\b/i.test(q)
+    || /\b(?:name|word|term)\s*['"]?(?:guta|guutaa|urji|urjii)['"]?\b.{0,35}\b(?:mean|meaning|origin|pronunciation|pronounced|translate|translation|afaan oromo)\b/i.test(q)
+    || /^(?:please\s+)?(?:(?:what\s+(?:does|is)\s+|meaning\s+of\s+|translate\s+|pronounce\s+|define\s+|how\s+(?:do|to)\s+pronounce\s+))['"]?(?:guta|guutaa|urji|urjii)['"]?(?:\s+(?:mean|meaning|in\s+(?:afaan\s+)?oromo|in\s+english|in\s+amharic))*[?.!\s]*$/i.test(q)
+    || /\b(?:what does|translate|how do (?:you|i) say|how to pronounce)\s+['"]?(?:guta|guutaa|urji|urjii)['"]?\s+(?:mean\s+)?(?:in|into)\s+/i.test(q);
+}
+
 export function isPortfolioQuestion(question) {
+  if (isNameLanguageQuestion(question)) return false;
   const q = question.replace(/^urji(?:[,!:\s]+)(?=\S)/i, '');
   return /\b(?:guta(?:teshome)?|gutatkebede(?:-coder)?|urji|gtka(?: intelligence)?|gada[- ]?ethio|lucy mathematics club|this (?:website|site|portfolio)|your portfolio|his (?:honou?rs?|research|projects?|education|school|awards?|skills?|work|background|academic|achievements?|contact|email|name|github|linkedin)|(?:who|what) (?:are|is) you|what(?:'s| is) your name|how (?:can|do|may) i (?:contact|reach|email|message|collaborate with) (?:him|guta)|tell me (?:more )?about him|what (?:does|did|has) he)\b/i.test(q);
 }

@@ -80,10 +80,18 @@ assert.equal(privateQuestion.code,400); assert.equal(smartCalls.length,0);
 const privateThirdParty=await smartRequest('Find Jane Doe’s phone number');
 assert.equal(privateThirdParty.code,400); assert.equal(smartCalls.length,0);
 const about=await smartRequest('Tell me about Guta');
-assert.equal(about.code,200);assert.equal(about.payload.kind,'portfolio');assert.equal(smartCalls[0].tool_choice,'none');assert.equal(smartCalls[0].tools,undefined);assert.match(smartCalls[0].messages[0].content,/PUBLIC PORTFOLIO RECORD/);assert.match(about.payload.text,/2025/);assert.match(about.payload.text,/100\/100/);assert.doesNotMatch(about.payload.text,/made_up_gold_medal/);assert.equal(about.payload.needsHandoff,false);
+assert.equal(about.code,200);assert.equal(about.payload.kind,'portfolio');assert.equal(smartCalls[0].tool_choice,'none');assert.equal(smartCalls[0].model,'openai/gpt-oss-120b');assert.equal(smartCalls[0].tools,undefined);assert.match(smartCalls[0].messages[0].content,/PUBLIC PORTFOLIO RECORD/);assert.match(about.payload.text,/2025/);assert.match(about.payload.text,/100\/100/);assert.doesNotMatch(about.payload.text,/made_up_gold_medal/);assert.equal(about.payload.needsHandoff,false);
 const general=await smartRequest('Urji, explain integration by parts');
-assert.equal(general.code,200);assert.equal(general.payload.kind,'ai');assert.equal(smartCalls[1].tool_choice,'auto');assert.doesNotMatch(smartCalls[1].messages[0].content,/PUBLIC PORTFOLIO RECORD/);
+assert.equal(general.code,200);assert.equal(general.payload.kind,'ai');assert.equal(smartCalls[1].tool_choice,'auto');assert.equal(smartCalls[1].model,'openai/gpt-oss-120b');assert.doesNotMatch(smartCalls[1].messages[0].content,/PUBLIC PORTFOLIO RECORD/);
 const web=await smartRequest('What are the latest NASA news stories?');
 assert.equal(web.code,200);assert.equal(web.payload.kind,'web');assert.equal(smartCalls[2].tool_choice,'required');assert.equal(web.payload.sources[0].href,'https://example.com/today');
 assert.equal(smartCalls.length,3);
 console.log('Smart AI routing, privacy, current search and public portfolio source tests passed.');
+
+// Regression: the exact reported question is language research, not a personal profile question.
+for(const q of ['what is the meaning of the name Guta ?', 'What does Guta mean in Afaan Oromo?', 'What is the meaning of the name Urji?', 'Translate Guta into English']) {
+  const r=await smartRequest(q);assert.equal(r.code,200);assert.equal(r.payload.kind,'web');assert.equal(smartCalls.at(-1).tool_choice,'required');assert.equal(smartCalls.at(-1).model,'openai/gpt-oss-120b');assert.doesNotMatch(smartCalls.at(-1).messages[0].content,/PUBLIC PORTFOLIO RECORD/);
+}
+const mixed=await smartRequest('What is the meaning of the name Guta and what is his phone number?');assert.equal(mixed.code,400);
+const personal=await smartRequest('What is Guta’s full name?');assert.equal(personal.payload.kind,'portfolio');assert.equal(smartCalls.at(-1).tool_choice,'none');
+console.log('Name-meaning routing and stronger free model regression passed.');
