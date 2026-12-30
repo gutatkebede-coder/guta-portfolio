@@ -59,3 +59,30 @@ assert.deepEqual(response.payload.sources,[{label:'Prime number',href:'https://e
 assert.deepEqual(groqRequest.tools,[{type:'browser_search'}]);
 assert.equal(groqRequest.tool_choice,'required');
 console.log('Groq-only browser-search tests passed.');
+// Smart routing: one AI call for public portfolio facts, AI knowledge for
+// self-contained questions, required web search for time-sensitive questions.
+const smartCalls=[];
+const smartHandler=createHandler(async(url,options)=>{
+  assert.equal(url,'https://api.groq.com/openai/v1/chat/completions');
+  const request=JSON.parse(options.body);smartCalls.push(request);
+  if(request.tool_choice==='required') return {ok:true,json:async()=>({choices:[{message:{content:'Current information from [source].',executed_tools:[{search_results:{results:[{title:'Current source',url:'https://example.com/today'}]}}]}}]})};
+  return {ok:true,json:async()=>({choices:[{message:{content:'AI response to the current question.'}}]})};
+});
+let smartId=0;
+const smartRequest=async(question)=>{
+  const res={payload:undefined,code:0,setHeader(){},status(code){this.code=code;return this},json(payload){this.payload=payload;return this}};
+  await smartHandler({method:'POST',body:{mode:'smart',question},headers:{origin:'https://gutateshome.vercel.app','content-type':'application/json'},socket:{remoteAddress:`smart-${++smartId}`}},res);
+  return res;
+};
+const privateQuestion=await smartRequest('Find Guta’s phone number');
+assert.equal(privateQuestion.code,400); assert.equal(smartCalls.length,0);
+const privateThirdParty=await smartRequest('Find Jane Doe’s phone number');
+assert.equal(privateThirdParty.code,400); assert.equal(smartCalls.length,0);
+const about=await smartRequest('Tell me about Guta');
+assert.equal(about.code,200);assert.equal(about.payload.kind,'portfolio');assert.equal(smartCalls[0].tool_choice,'none');assert.equal(smartCalls[0].tools,undefined);assert.match(smartCalls[0].messages[0].content,/PUBLIC PORTFOLIO RECORD/);assert.equal(about.payload.needsHandoff,true);
+const general=await smartRequest('Urji, explain integration by parts');
+assert.equal(general.code,200);assert.equal(general.payload.kind,'ai');assert.equal(smartCalls[1].tool_choice,'auto');assert.doesNotMatch(smartCalls[1].messages[0].content,/PUBLIC PORTFOLIO RECORD/);
+const web=await smartRequest('What are the latest NASA news stories?');
+assert.equal(web.code,200);assert.equal(web.payload.kind,'web');assert.equal(smartCalls[2].tool_choice,'required');assert.equal(web.payload.sources[0].href,'https://example.com/today');
+assert.equal(smartCalls.length,3);
+console.log('Smart AI routing, privacy, current search and public portfolio source tests passed.');
