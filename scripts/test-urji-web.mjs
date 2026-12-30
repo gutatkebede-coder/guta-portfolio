@@ -66,6 +66,7 @@ const smartHandler=createHandler(async(url,options)=>{
   assert.equal(url,'https://api.groq.com/openai/v1/chat/completions');
   const request=JSON.parse(options.body);smartCalls.push(request);
   if(request.tool_choice==='required') return {ok:true,json:async()=>({choices:[{message:{content:'Current information from [source].',executed_tools:[{search_results:{results:[{title:'Current source',url:'https://example.com/today'}]}}]}}]})};
+  if(request.tool_choice==='none' && request.messages[0].content.startsWith('Select the IDs of the Oromo language entries')) return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify({ids:request.messages[0].content.includes('guta:')?['guta']:['urji']})}}]})};
   if(request.tool_choice==='none') return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify({ids:['identity','academics','made_up_gold_medal'],insufficient:false})}}]})};
   return {ok:true,json:async()=>({choices:[{message:{content:'AI response to the current question.'}}]})};
 });
@@ -90,8 +91,9 @@ console.log('Smart AI routing, privacy, current search and public portfolio sour
 
 // Regression: the exact reported question is language research, not a personal profile question.
 for(const q of ['what is the meaning of the name Guta ?', 'What does Guta mean in Afaan Oromo?', 'What is the meaning of the name Urji?', 'Translate Guta into English']) {
-  const r=await smartRequest(q);assert.equal(r.code,200);assert.equal(r.payload.kind,'web');assert.equal(smartCalls.at(-1).tool_choice,'required');assert.equal(smartCalls.at(-1).model,'openai/gpt-oss-120b');assert.doesNotMatch(smartCalls.at(-1).messages[0].content,/PUBLIC PORTFOLIO RECORD/);
+  const r=await smartRequest(q);assert.equal(r.code,200);assert.equal(r.payload.kind,'reference');assert.equal(smartCalls.at(-1).tool_choice,'none');assert.equal(smartCalls.at(-1).model,'openai/gpt-oss-120b');assert.doesNotMatch(smartCalls.at(-1).messages[0].content,/PUBLIC PORTFOLIO RECORD/);assert.ok(r.payload.sources.length);assert.match(r.payload.text,/full|star/);
 }
 const mixed=await smartRequest('What is the meaning of the name Guta and what is his phone number?');assert.equal(mixed.code,400);
 const personal=await smartRequest('What is Guta’s full name?');assert.equal(personal.payload.kind,'portfolio');assert.equal(smartCalls.at(-1).tool_choice,'none');
+const otherTradition=await smartRequest('What does Guta mean in Hebrew?');assert.equal(otherTradition.payload.kind,'web');assert.equal(smartCalls.at(-1).tool_choice,'required');
 console.log('Name-meaning routing and stronger free model regression passed.');
