@@ -1,12 +1,42 @@
 // Deliberately limited to information already published on the portfolio.
 // No private application, family, financial, address, or account data.
-export const publicPortfolioContext = `PUBLIC PORTFOLIO RECORD:
-Guta Teshome Kebede is based in Ethiopia and is a 2025 secondary-school graduate of Salale University Special Secondary School. He focuses on mathematics, scientific computing, independent STEM investigation and accessible mathematics education. His portfolio lists class rank 1/57, GPA 96.415/100, national exam 537/600 and mathematics 100/100. His mission is to make rigorous mathematics useful and accessible, especially in communities with limited educational resources.
-The public honors page lists: East African Mathematical Olympiad (2023), third place in final round; Ethiopian National Mathematics Olympiad (2022), first place in competition with 5,000 participants; national medal from Ethiopian Ministry of Education for Grade 12 national examination; first place in Oromia Regional Academic Q&A Competition involving 42 boarding and special schools; national conference research recognition for presenting original research at a conference associated with Ethiopian Prime Minister's Office.
-Public projects: Gada-Ethio Mathematics Olympiad, co-founder and president, two editions reached 4,500+ students in 200 schools, authored Olympiad-style questions, scoring rubrics, and training materials. Lucy Mathematics Club, founder and president, peer-led problem solving, competitions, professor seminars, supplementary mathematical learning resources. Independent STEM research, renewable energy, physics, chemistry, mathematical modeling and simulation. IYMC Ambassador for Ethiopia, promoting participation and mentoring students. Charity Club, co-founder, community outreach and fundraising. Guta holds a Taekwondo black belt and has assisted coaching.
-Research interests: mathematical modeling, probability and uncertainty, scientific computation, accessible mathematics education. Individual papers or journal publications are not publicly posted; refer to the Research page or contact Guta for details. Skills: Python, Android development, Git/GitHub, AI and machine learning fundamentals, data analysis, mathematical reasoning, educational outreach, and leadership. These are areas of learning and practice, not claims of professional expertise.
-The portfolio includes Home, About, Projects, Honors, Skills, Research, Journey, and Contact. Display options are Light, Night, System plus Classic, Interactive, Animated, and Cinematic. Contact methods are listed on the Contact page, including the public email guta.t.kebede@gmail.com and GitHub, LinkedIn, Telegram, Substack, Instagram. The website chat never sends messages on Guta's behalf; visitors may open and review an email draft themselves.
-Urji is an automated AI assistant, not Guta. Never invent, infer or research unlisted personal information. If something about Guta is not in the record, clearly say it is not publicly listed and direct the visitor to Contact.`;
+export const publicPortfolioFacts = {
+  identity: {text:'Guta Teshome Kebede is based in Ethiopia, graduated from Salale University Special Secondary School in 2025, and focuses on mathematics, scientific computing, independent STEM research and accessible mathematics education.',section:'/about',label:'About Guta'},
+  academics: {text:'His published academic record lists class rank 1/57, secondary-school GPA 96.415/100, national entrance examination score 537/600, and mathematics score 100/100.',section:'/honors',label:'Academic record'},
+  eamo: {text:'East African Mathematical Olympiad (2023): third place in the final round.',section:'/honors',label:'Honors'},
+  enmo: {text:'Ethiopian National Mathematics Olympiad (2022): first place in a competition involving 5,000 participants.',section:'/honors',label:'Honors'},
+  medal: {text:'National Medal, Ethiopian Ministry of Education: recognition for the Grade 12 national examination.',section:'/honors',label:'Honors'},
+  oromia: {text:'Oromia Regional Academic Q&A Competition: first place in a competition involving 42 boarding and special schools.',section:'/honors',label:'Honors'},
+  conference: {text:'National Conference Research Recognition: recognition for presenting original research at a national conference associated with the Ethiopian Prime Minister’s Office.',section:'/honors',label:'Honors'},
+  gada: {text:'Gada-Ethio Mathematics Olympiad: Guta is co-founder and president; two editions reached 4,500+ students from 200 schools. He authored Olympiad-style questions, scoring rubrics and training materials.',section:'/projects',label:'Projects'},
+  lucy: {text:'Lucy Mathematics Club: founder and president; peer-led problem solving, mathematics competitions, professor seminars, and supplementary mathematical learning resources.',section:'/projects',label:'Projects'},
+  research: {text:'Independent STEM research: renewable energy, physics, chemistry, mathematical modeling and simulation. His interests include mathematical modeling, probability and uncertainty, scientific computation, and accessible mathematics education.',section:'/research',label:'Research'},
+  research_documents: {text:'Individual papers and journal publications are not publicly posted on this portfolio. Contact Guta directly for specific research questions or copies.',section:'/research',label:'Research'},
+  iymc: {text:'International Youth Math Challenge: Ambassador for Ethiopia, promoting participation, organizing information sessions and mentoring students.',section:'/projects',label:'Projects'},
+  charity: {text:'School Charity Club: co-founder, led fundraising and community outreach.',section:'/journey',label:'Journey'},
+  taekwondo: {text:'Guta holds a Taekwondo black belt and has experience assisting with coaching.',section:'/about',label:'About Guta'},
+  skills: {text:'His public skill areas include Python, Android development, Git/GitHub, AI and machine learning fundamentals, data analysis, mathematical reasoning, educational outreach and leadership. These describe learning and practice, not professional expertise.',section:'/skills',label:'Skills'},
+  mission: {text:'His stated mission is to make rigorous mathematics useful and accessible, especially in communities with limited educational resources.',section:'/about',label:'About Guta'},
+  contact: {text:'You can reach Guta through the public Contact page, which links his email guta.t.kebede@gmail.com, LinkedIn, GitHub, Telegram, Substack and Instagram. Urji can prepare an email draft, but nothing is sent automatically.',section:'/contact',label:'Contact Guta'},
+  site: {text:'The portfolio presents Guta’s public profile, projects, honors, skills, research and journey. Display options include Light, Night and System themes plus Classic, Interactive, Animated and Cinematic experiences.',section:'/about',label:'About the portfolio'},
+  assistant: {text:'I’m Urji, an AI assistant on Guta’s portfolio, not Guta himself. I can answer questions using his published public information and help with general knowledge, writing, mathematics, coding, and web research.',section:'/about',label:'About Guta'},
+};
+export const publicPortfolioContext = 'PUBLIC PORTFOLIO RECORD:\n' + Object.entries(publicPortfolioFacts).map(([id,fact])=>`${id}: ${fact.text}`).join('\n');
+
+// The AI selects relevant record IDs, but cannot author or change the facts
+// about a person. This prevents fabricated dates, awards, metrics and claims.
+export function renderPortfolioSelection(raw) {
+  let selected;
+  try { selected=JSON.parse(raw); } catch { selected={ids:[]}; }
+  const ids = Array.isArray(selected?.ids) ? [...new Set(selected.ids)].filter(id=>typeof id==='string' && Object.hasOwn(publicPortfolioFacts,id)).slice(0,6) : [];
+  if (!ids.length) return {text:'I don’t have a confirmed answer to that in Guta’s public portfolio. You can ask him directly if you’d like a personal response.',sources:[{label:'Contact Guta',href:'/contact'}],kind:'portfolio',needsHandoff:true};
+  const facts=ids.map(id=>publicPortfolioFacts[id]);
+  const links=new Map(facts.map(fact=>[fact.section,{label:fact.label,href:fact.section}]));
+  if(!links.has('/contact')) links.set('/contact',{label:'Contact Guta',href:'/contact'});
+  const text = facts.length === 1 ? facts[0].text : facts.map(fact=>'• '+fact.text).join('\n\n');
+  const handoff=ids.includes('contact')||ids.includes('research_documents')||selected?.insufficient===true;
+  return {text:text+(selected?.insufficient===true?'\n\nThe public portfolio does not contain enough information to answer the rest of this question.':''),sources:[...links.values()],kind:'portfolio',needsHandoff:handoff};
+}
 
 export function isPortfolioQuestion(question) {
   const q = question.replace(/^urji(?:[,!:\s]+)(?=\S)/i, '');

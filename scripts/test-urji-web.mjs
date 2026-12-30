@@ -66,6 +66,7 @@ const smartHandler=createHandler(async(url,options)=>{
   assert.equal(url,'https://api.groq.com/openai/v1/chat/completions');
   const request=JSON.parse(options.body);smartCalls.push(request);
   if(request.tool_choice==='required') return {ok:true,json:async()=>({choices:[{message:{content:'Current information from [source].',executed_tools:[{search_results:{results:[{title:'Current source',url:'https://example.com/today'}]}}]}}]})};
+  if(request.tool_choice==='none') return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify({ids:['identity','academics','made_up_gold_medal'],insufficient:false})}}]})};
   return {ok:true,json:async()=>({choices:[{message:{content:'AI response to the current question.'}}]})};
 });
 let smartId=0;
@@ -79,7 +80,7 @@ assert.equal(privateQuestion.code,400); assert.equal(smartCalls.length,0);
 const privateThirdParty=await smartRequest('Find Jane Doe’s phone number');
 assert.equal(privateThirdParty.code,400); assert.equal(smartCalls.length,0);
 const about=await smartRequest('Tell me about Guta');
-assert.equal(about.code,200);assert.equal(about.payload.kind,'portfolio');assert.equal(smartCalls[0].tool_choice,'none');assert.equal(smartCalls[0].tools,undefined);assert.match(smartCalls[0].messages[0].content,/PUBLIC PORTFOLIO RECORD/);assert.equal(about.payload.needsHandoff,true);
+assert.equal(about.code,200);assert.equal(about.payload.kind,'portfolio');assert.equal(smartCalls[0].tool_choice,'none');assert.equal(smartCalls[0].tools,undefined);assert.match(smartCalls[0].messages[0].content,/PUBLIC PORTFOLIO RECORD/);assert.match(about.payload.text,/2025/);assert.match(about.payload.text,/100\/100/);assert.doesNotMatch(about.payload.text,/made_up_gold_medal/);assert.equal(about.payload.needsHandoff,false);
 const general=await smartRequest('Urji, explain integration by parts');
 assert.equal(general.code,200);assert.equal(general.payload.kind,'ai');assert.equal(smartCalls[1].tool_choice,'auto');assert.doesNotMatch(smartCalls[1].messages[0].content,/PUBLIC PORTFOLIO RECORD/);
 const web=await smartRequest('What are the latest NASA news stories?');
