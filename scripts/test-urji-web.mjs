@@ -43,3 +43,19 @@ failSearch = true;
 assert.equal((await request('POST', { question: 'What is π?' })).code, 429);
 assert.equal(calls.length, 3);
 console.log('Urji API tests passed: disabled mode, origin, privacy, source filtering, one-search/one-AI, free quota response.');
+// A fresh handler accepts Groq-only configuration; provider metadata supplies links.
+delete process.env.TAVILY_API_KEY;
+assert.equal((await request('GET')).payload.enabled, true);
+let groqRequest;
+const groqOnly = createHandler(async (url, options) => {
+  assert.equal(url, 'https://api.groq.com/openai/v1/chat/completions');
+  groqRequest = JSON.parse(options.body);
+  return { ok:true, json:async()=>({choices:[{message:{content:'A prime number has exactly two positive divisors.',executed_tools:[{type:'browser_search',search_results:{results:[{title:'Prime number',url:'https://example.com/primer'},{title:'Invalid',url:'javascript:alert(1)'}]}}]}}]}) };
+});
+const response = { payload: undefined, code: 0, setHeader() {}, status(code) { this.code=code; return this; }, json(payload) { this.payload=payload; return this; } };
+await groqOnly({method:'POST',body:{question:'What is a prime number?'},headers:{origin:'https://gutateshome.vercel.app','content-type':'application/json'},socket:{remoteAddress:'groq-only-ip'}},response);
+assert.equal(response.code,200);
+assert.deepEqual(response.payload.sources,[{label:'Prime number',href:'https://example.com/primer'}]);
+assert.deepEqual(groqRequest.tools,[{type:'browser_search'}]);
+assert.equal(groqRequest.tool_choice,'required');
+console.log('Groq-only browser-search tests passed.');

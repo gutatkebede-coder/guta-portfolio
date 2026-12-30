@@ -145,7 +145,7 @@ const PortfolioAssistant: React.FC = () => {
           <button type="button" aria-pressed={mode === 'portfolio'} disabled={busy} onClick={() => { setMode('portfolio'); setDraft(''); }}>Portfolio</button>
           <button type="button" aria-pressed={mode === 'web'} disabled={busy} onClick={() => { setMode('web'); setDraft(''); }}>Web Search {webStatus !== 'ready' && <small>· Setup pending</small>}</button>
         </div>
-        {mode === 'web' && <p className="assistant-mode-note">{webStatus === 'ready' ? 'General public questions are sent to Tavily Search and Groq AI. Do not enter personal or sensitive information. Answers include source links.' : 'Web answers are not connected yet. Portfolio mode is available without limits.'}</p>}
+        {mode === 'web' && <p className="assistant-mode-note">{webStatus === 'ready' ? 'General public questions are sent to Groq AI and its configured web search service. Do not enter personal or sensitive information. Answers include source links.' : 'Web answers are not connected yet. Portfolio mode is available without limits.'}</p>}
         <div className="assistant-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" ref={logRef}>
           {messages.map((message) => (
             <div className={`assistant-message ${message.role}`} key={message.id}>
