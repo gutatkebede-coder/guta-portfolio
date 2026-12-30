@@ -143,7 +143,7 @@ const PortfolioAssistant: React.FC = () => {
           <button className="assistant-icon-button" type="button" aria-label="Reset conversation" title="Reset conversation" onClick={clearConversation}>↺</button>
           <button className="assistant-icon-button" type="button" aria-label="Close chat" title="Close chat" onClick={() => close()}>×</button>
         </header>
-        <div className="assistant-mode-note" role="status">{webStatus === 'ready' ? 'Smart AI · Web search when helpful · Public portfolio context' : webStatus === 'checking' ? 'Connecting to AI…' : 'AI offline · Public portfolio guide remains available'}</div>
+        <div className="assistant-mode-note" role="status">{webStatus === 'ready' ? 'Smart AI · Advanced reasoning · Web search when helpful' : webStatus === 'checking' ? 'Connecting to AI…' : 'AI offline · Public portfolio guide remains available'}</div>
         <div className="assistant-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" ref={logRef}>
           {messages.map((message) => (
             <div className={`assistant-message ${message.role}`} key={message.id}>
