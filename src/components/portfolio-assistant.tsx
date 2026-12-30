@@ -4,7 +4,7 @@ import { AssistantAnswer, answerPortfolioQuestion, makeQuestionEmail } from '../
 import { isPortfolioQuestion } from '../../server/urji-public-context.mjs';
 import '../styles/portfolio-assistant.css';
 
-type ChatMessage = { id: number; role: 'visitor' | 'assistant'; text: string; answer?: AssistantAnswer; question?: string; kind?: 'ai' | 'web' | 'portfolio' | 'local' };
+type ChatMessage = { id: number; role: 'visitor' | 'assistant'; text: string; answer?: AssistantAnswer; question?: string; kind?: 'ai' | 'web' | 'portfolio' | 'local' | 'reference' };
 const initialMessage: ChatMessage = {
   id: 0,
   role: 'assistant',
@@ -104,7 +104,7 @@ const PortfolioAssistant: React.FC = () => {
         localFallback(text);
         return;
       }
-      const kind: ChatMessage['kind'] = payload.kind === 'web' || payload.kind === 'portfolio' ? payload.kind : 'ai';
+      const kind: ChatMessage['kind'] = payload.kind === 'web' || payload.kind === 'portfolio' || payload.kind === 'reference' ? payload.kind : 'ai';
       const links = response.ok && Array.isArray(payload.sources) ?
         payload.sources.filter((source: { href?: unknown; label?: unknown }) => typeof source.href === 'string' && (/^https?:\/\//i.test(source.href) || /^\/(?:about|projects|research|honors|skills|journey|contact)$/.test(source.href)) && typeof source.label === 'string') : [];
       const answer = { text, links, needsHandoff: response.ok && kind === 'portfolio' && payload.needsHandoff === true };
@@ -147,7 +147,7 @@ const PortfolioAssistant: React.FC = () => {
         <div className="assistant-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" ref={logRef}>
           {messages.map((message) => (
             <div className={`assistant-message ${message.role}`} key={message.id}>
-              <span className="assistant-sender">{message.role === 'visitor' ? 'You' : message.kind === 'web' ? 'Urji · Web answer' : message.kind === 'portfolio' ? 'Urji · Portfolio AI' : message.kind === 'local' ? 'Urji · Local guide' : 'Urji · AI assistant'}</span>
+              <span className="assistant-sender">{message.role === 'visitor' ? 'You' : message.kind === 'reference' ? 'Urji · Source-backed answer' : message.kind === 'web' ? 'Urji · Web answer' : message.kind === 'portfolio' ? 'Urji · Portfolio AI' : message.kind === 'local' ? 'Urji · Local guide' : 'Urji · AI assistant'}</span>
               <p>{message.text}</p>
               {message.answer?.links?.length ? <div className="assistant-answer-links">
                 {message.answer.links.map(({ href, label }) => href.startsWith('/') ?
