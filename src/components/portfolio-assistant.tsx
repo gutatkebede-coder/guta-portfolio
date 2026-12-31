@@ -1,16 +1,17 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AssistantAnswer, answerPortfolioQuestion, makeQuestionEmail } from '../data/assistant-knowledge';
-import { isPortfolioQuestion } from '../../server/urji-public-context.mjs';
+import { isPortfolioQuestion, urjiIdentityAnswer } from '../../server/urji-public-context.mjs';
 import '../styles/portfolio-assistant.css';
 
 type ChatMessage = { id: number; role: 'visitor' | 'assistant'; text: string; answer?: AssistantAnswer; question?: string; kind?: 'ai' | 'web' | 'portfolio' | 'local' | 'reference' };
 const initialMessage: ChatMessage = {
   id: 0,
   role: 'assistant',
-  text: 'Hello! I’m Urji, Guta’s public AI assistant. Ask me about his work, learn something new, or explore a question together. I can remember recent turns in this conversation and search the web when reliable, current sources are needed.',
+  text: 'Hello! I’m Urji, the AI assistant created under the direction of Guta Teshome Kebede, my creator and owner. Explore his work or ask me anything. I’m powered by GPT-OSS 120B through Groq, and I can remember recent turns and search the web when sources are needed.',
 };
 const suggestions = [
+  'Who created you?',
   'Tell me about Guta',
   'What are his honors?',
   'Explain the Doppler effect',
@@ -96,7 +97,9 @@ const PortfolioAssistant: React.FC = () => {
     const localReply=(text:string)=>setMessages(previous=>[...previous,{id:answerId,role:'assistant',kind:'local',text}]);
     const supplied=value.match(/^(?:my name is|call me|i am called)\s+(.+?)[.!]?$/i);
     if(supplied&&validName(supplied[1])){const name=validName(supplied[1]);setVisitorName(name);localReply('Nice to meet you, '+name+'! I’ll use that name during this chat. It is a self-provided name, not verified identity.');return;}
-    if(/^(?:who am i|do you know me|do you recognize me|what(?:’s|'s| is) my name|do you remember my name)[?.!\s]*$/i.test(value)){localReply(owner.authenticated?'You are signed in with Guta’s verified GitHub owner account.':visitorName?'You told me your name is '+visitorName+'. I remember it during this chat, but I cannot independently verify your identity.':'I don’t know your identity. You can introduce yourself with a name, or use the verified owner sign-in when it is configured.');return;}
+    if(/^(?:who am i|do you know me|do you recognize me|what(?:’s|'s| is) my name|do you remember my name)[?.!\s]*$/i.test(value)){localReply(owner.authenticated?'You are Guta Teshome Kebede, my verified owner and creator. Your GitHub identity has been authenticated.':visitorName?'You told me your name is '+visitorName+'. I remember it during this chat, but I cannot independently verify your identity.':'I don’t know your identity. You can introduce yourself with a name, or use the verified owner sign-in when it is configured.');return;}
+    const identity=urjiIdentityAnswer(value);
+    if(identity){localReply(identity);return;}
     const localFallback = (notice: string) => {
       const canAnswerLocally = isPortfolioQuestion(value) || /^(?:hello|hi|hey|thank you|thanks)[!.?\s]*$/i.test(value);
       if (canAnswerLocally) {
@@ -162,13 +165,13 @@ const PortfolioAssistant: React.FC = () => {
       {open && <section className={'assistant-panel'+(expanded?' is-expanded':'')} id="portfolio-chat-panel" role="dialog" aria-label="Urji, automated portfolio assistant" aria-modal="false">
         <header className="assistant-header">
           <span className="assistant-avatar"><ChatIcon /></span>
-          <div><h2>Urji <span className="assistant-version">AI</span></h2><p>Reasoning · Conversation · Web research</p></div>
+          <div><h2>Urji <span className="assistant-version">AI</span></h2><p>Created and owned by Guta Teshome Kebede</p></div>
           <button className="assistant-icon-button" type="button" aria-label={expanded?'Minimize chat':'Expand chat'} title={expanded?'Minimize chat':'Expand chat'} onClick={()=>setExpanded(v=>!v)}>{expanded?'↙':'↗'}</button>
           <button className="assistant-icon-button" type="button" aria-label="Reset conversation" title="Reset conversation" onClick={clearConversation}>↺</button>
           <button className="assistant-icon-button" type="button" aria-label="Close chat" title="Close chat" onClick={() => close()}>×</button>
         </header>
         <div className="assistant-mode-note" role="status">{webStatus === 'ready' ? 'Smart AI · Remembers recent messages · Web search'  : webStatus === 'checking' ? 'Connecting to AI…' : 'AI offline · Public portfolio guide remains available'}</div>
-        <div className="assistant-personalize"><span>{owner.authenticated?'✓ Guta · Verified owner':visitorName?'Hello, '+visitorName+' · guest':'Guest conversation'}</span><div>{!owner.authenticated&&<button type="button" onClick={()=>{setNameOpen(v=>!v);setNameInput(visitorName);}} aria-expanded={nameOpen}>{visitorName?'Edit name':'Introduce yourself'}</button>}{owner.authenticated?<button type="button" onClick={()=>void logout()}>Sign out</button>:owner.enabled?<a href="https://gutateshome.vercel.app/api/urji-owner?action=start">Owner sign-in ↗</a>:null}</div></div>
+        <div className="assistant-personalize"><span>{owner.authenticated?'✓ Guta · Verified creator':visitorName?'Hello, '+visitorName+' · guest':'Guest conversation'}</span><div>{!owner.authenticated&&<button type="button" onClick={()=>{setNameOpen(v=>!v);setNameInput(visitorName);}} aria-expanded={nameOpen}>{visitorName?'Edit name':'Introduce yourself'}</button>}{owner.authenticated?<button type="button" onClick={()=>void logout()}>Sign out</button>:owner.enabled?<a href="https://gutateshome.vercel.app/api/urji-owner?action=start">Owner sign-in ↗</a>:null}</div></div>
         {ownerNotice&&<p className="assistant-mode-note" role="status">{ownerNotice}</p>}
         {nameOpen&&<form className="assistant-name-form" onSubmit={saveName}><label htmlFor="visitor-name">Display name (optional)</label><div><input id="visitor-name" maxLength={40} placeholder="What should I call you?" value={nameInput} onChange={e=>setNameInput(e.target.value)}/><button type="submit" disabled={!validName(nameInput)}>Save</button></div><small>Only remembered while this page is open. Not used as identity verification.</small></form>}
         <div className="assistant-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" ref={logRef}>
@@ -204,7 +207,7 @@ const PortfolioAssistant: React.FC = () => {
           <textarea id="portfolio-question" ref={inputRef} rows={2} value={draft} onChange={(event) => setDraft(event.currentTarget.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void submit(draft);}}} placeholder="Ask Urji anything…" maxLength={1200} disabled={busy} autoComplete="off"/>
           <button type="submit" disabled={!draft.trim() || busy} aria-label="Send question"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 11 18-8-4 18-6-5-4 3 1-6z"/><path d="m8 13 9-6-6 9"/></svg></button>
         </form>
-        <p className="assistant-disclaimer">Recent chat messages are sent to Groq AI and, when needed, web search. Urji does not store transcripts on its server. Never enter sensitive details; verify important answers.</p>
+        <p className="assistant-disclaimer">GPT-OSS 120B by OpenAI, served through Groq. Recent chat messages are sent to Groq AI and, when needed, web search. Urji does not store transcripts on its server. Never enter sensitive details; verify important answers.</p>
       </section>}
       <button ref={launcherRef} type="button" className="assistant-launcher" aria-expanded={open} aria-controls="portfolio-chat-panel" aria-label={open ? 'Close Urji assistant' : 'Open Urji assistant'} onClick={() => open ? close() : setOpen(true)}>
         <span className="assistant-launcher-icon"><ChatIcon /></span>
