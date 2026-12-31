@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { projects } from '../data/projects';
+import { slug } from '../utils/slug';
 
 const metadata: Record<string, { title: string; description: string }> = {
   '/': {
@@ -44,7 +46,8 @@ const PageMeta: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = metadata[pathname];
+    const project = projects.find(p => pathname === '/projects/' + slug(p.title));
+    const page = metadata[pathname] ?? (project ? {title: project.title + ' | Guta Teshome Kebede', description: project.description} : undefined);
     document.title = page?.title ?? 'Page not found | GTKA Intelligence';
 
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');

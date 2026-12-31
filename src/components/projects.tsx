@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { projects } from '../data/projects';
 import { slug } from '../utils/slug';
+import { projectStories } from '../data/project-stories';
+import ProjectArt from './project-art';
 
 const Projects: React.FC = () => {
   const { hash } = useLocation();
@@ -63,6 +65,7 @@ const Projects: React.FC = () => {
       <section className="card-grid two-up project-grid">
         {filteredProjects.map((project) => (
           <article key={project.title} id={slug(project.title)} className="project-card card">
+            <ProjectArt kind={projectStories[slug(project.title)].kind} compact />
             <div className="project-topline">
               <span className="meta-chip">{project.category}</span>
               <span className="status-badge">{project.status}</span>
@@ -79,6 +82,7 @@ const Projects: React.FC = () => {
             </div>}
 
             <div className="project-links">
+              <Link className="case-link" to={'/projects/'+slug(project.title)}>Read case study ↗</Link>
               {project.repositoryUrl && (
                 <a href={project.repositoryUrl} target="_blank" rel="noreferrer">Repository</a>
               )}

@@ -4,6 +4,8 @@ import { profile, honors } from '../data/profile';
 import { projects } from '../data/projects';
 import { researchInterests } from '../data/research';
 import { slug } from '../utils/slug';
+import { projectStories } from '../data/project-stories';
+import ProjectArt from './project-art';
 
 const Hero: React.FC = () => {
   const featuredProjects = projects.filter((project) => project.featured);
@@ -45,12 +47,13 @@ const Hero: React.FC = () => {
         <div className="card-grid three-up feature-cards">
           {featuredProjects.map((project, idx) => (
             <article className="card feature-card" key={project.title}>
+              <ProjectArt kind={projectStories[slug(project.title)].kind} compact />
               <div className="feature-number" aria-hidden="true">0{idx + 1}</div>
               <div className="project-topline"><span className="meta-chip">{project.category}</span><span className="status-badge">{project.status}</span></div>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <p className="feature-contribution">{project.contribution}</p>
-              <Link to={'/projects#'+slug(project.title)} className="text-link">Explore <span aria-hidden="true">↗</span></Link>
+              <Link to={'/projects/'+slug(project.title)} className="text-link">Explore case study <span aria-hidden="true">↗</span></Link>
             </article>
           ))}
         </div>
