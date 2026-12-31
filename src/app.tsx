@@ -14,6 +14,8 @@ import PageMeta from './components/page-meta';
 import ScrollToTop from './components/scroll-to-top';
 import CinematicBackground from './components/cinematic-background';
 import PortfolioAssistant from './components/portfolio-assistant';
+import AcademicBrief from './components/academic-brief';
+import './styles/academic-experience.css';
 
 const NotFound: React.FC = () => (
   <main id="main-content" className="page page-centered">
@@ -38,6 +40,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Hero />} />
           <Route path="/about" element={<About />} />
+          <Route path="/brief" element={<AcademicBrief />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/skills" element={<Skills />} />
           <Route path="/honors" element={<Honors />} />

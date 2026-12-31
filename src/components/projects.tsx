@@ -1,10 +1,19 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { projects } from '../data/projects';
+import { slug } from '../utils/slug';
 
 const Projects: React.FC = () => {
+  const { hash } = useLocation();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
+  useEffect(() => {
+    if (hash) {
+      setQuery('');
+      setCategory('All');
+      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({block: 'start', behavior:'instant'})));
+    }
+  }, [hash]);
   const categories = ['All', ...new Set(projects.map((project) => project.category))];
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
@@ -53,7 +62,7 @@ const Projects: React.FC = () => {
 
       <section className="card-grid two-up project-grid">
         {filteredProjects.map((project) => (
-          <article key={project.title} className="project-card card">
+          <article key={project.title} id={slug(project.title)} className="project-card card">
             <div className="project-topline">
               <span className="meta-chip">{project.category}</span>
               <span className="status-badge">{project.status}</span>

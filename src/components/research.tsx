@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { researchInterests, researchQuestions, researchEntries } from '../data/research';
+import { slug } from '../utils/slug';
 
 const Research: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ const Research: React.FC = () => {
 
       <section className="card-grid two-up">
         {researchInterests.map((topic) => (
-          <article key={topic.title} className="card info-card">
+          <article key={topic.title} id={slug(topic.title)} className="card info-card">
             <h2>{topic.title}</h2>
             <p>{topic.description}</p>
           </article>

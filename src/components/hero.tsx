@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { profile, honors } from '../data/profile';
 import { projects } from '../data/projects';
 import { researchInterests } from '../data/research';
+import { slug } from '../utils/slug';
 
 const Hero: React.FC = () => {
   const featuredProjects = projects.filter((project) => project.featured);
@@ -17,7 +18,7 @@ const Hero: React.FC = () => {
           <p className="hero-location">Based in Ethiopia <span aria-hidden="true">/</span> {profile.academicStage}</p>
           <div className="button-row">
             <Link to="/projects" className="cta-button">Explore my work <span aria-hidden="true">↗</span></Link>
-            <Link to="/about" className="secondary-button">About me</Link>
+            <Link to="/brief" className="secondary-button">Academic brief <span aria-hidden="true">↗</span></Link>
             <Link to="/contact" className="secondary-button">Get in touch</Link>
           </div>
         </div>
@@ -49,7 +50,7 @@ const Hero: React.FC = () => {
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <p className="feature-contribution">{project.contribution}</p>
-              <Link to="/projects" className="text-link">Explore <span aria-hidden="true">↗</span></Link>
+              <Link to={'/projects#'+slug(project.title)} className="text-link">Explore <span aria-hidden="true">↗</span></Link>
             </article>
           ))}
         </div>

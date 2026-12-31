@@ -14,6 +14,7 @@ const Footer: React.FC = () => {
         <nav aria-label="Footer navigation" className="footer-links">
           <Link to="/">Home</Link>
           <Link to="/about">About</Link>
+          <Link to="/brief">Academic brief</Link>
           <Link to="/projects">Projects</Link>
           <Link to="/honors">Honors</Link>
           <Link to="/skills">Skills</Link>
