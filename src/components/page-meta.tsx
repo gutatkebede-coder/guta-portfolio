@@ -10,6 +10,10 @@ const metadata: Record<string, { title: string; description: string }> = {
     title: 'About | Guta Teshome Kebede',
     description: 'Learn about Guta Teshome Kebede’s background, education, and interest in mathematics, AI, and useful engineering.',
   },
+  '/brief': {
+    title: 'Academic Brief | Guta Teshome Kebede',
+    description: 'A concise, printable overview of Guta’s academic record, mathematics leadership, honors and research interests.',
+  },
   '/projects': {
     title: 'Projects | Guta Teshome Kebede',
     description: 'Explore Guta Teshome Kebede’s mathematics initiatives, educational outreach, and independent STEM research.',

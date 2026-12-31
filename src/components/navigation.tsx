@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import AppearanceControls from './appearance-controls';
+import PortfolioSearch from './portfolio-search';
 
 const navItems = [
   { label: 'Home', path: '/' },
@@ -48,6 +49,7 @@ const Navigation: React.FC = () => {
         </Link>
 
         <div className="header-actions">
+          <PortfolioSearch />
           <AppearanceControls />
           <button
             ref={menuButtonRef}
