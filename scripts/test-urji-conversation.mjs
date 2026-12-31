@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHandler} from '../api/urji-web.mjs';
 import {cleanHistory,shouldUsePortfolio} from '../server/urji-conversation.mjs';
-import {isPortfolioQuestion,isNameLanguageQuestion} from '../server/urji-public-context.mjs';
+import {isPortfolioQuestion,isNameLanguageQuestion,urjiIdentityAnswer} from '../server/urji-public-context.mjs';
 import {createOwnerHandler} from '../api/urji-owner.mjs';
 const hist=[{role:'user',content:'Tell me about Guta'},{role:'assistant',content:'Public portfolio facts'}];
 assert.equal(shouldUsePortfolio('What did he do?',hist,isPortfolioQuestion,isNameLanguageQuestion),true);
@@ -24,7 +24,19 @@ r=await ask('Who was Emmy Noether?',[]);assert.equal(r.payload.kind,'web');asser
 r=await ask('Explain more about that',scientist);assert.equal(r.payload.kind,'ai');assert.ok(requests.at(-1).messages.some(x=>x.content==='Who was Albert Einstein?'));
 r=await ask('What is Jane Doe’s phone number?',[]);assert.equal(r.code,400);
 r=await ask('Explain this in detail: '+'math '.repeat(100),[]);assert.equal(r.code,200);
-console.log('Multi-turn routing, bounded context, public-figure search and privacy tests passed.');
+for (const q of ['Who created you?', 'Who owns Urji?', 'Who is your owner and creator?', 'Who is the creator of Urji?', 'What model powers you?', 'Who are you?', 'Urji, who made you?']) {
+ const before=requests.length; const answer=await ask(q,[]);
+ assert.equal(answer.code,200,q);
+ assert.equal(requests.length,before,q+' should not cost AI quota');
+ assert.match(answer.payload.text,/Guta Teshome Kebede/);
+ assert.match(answer.payload.text,/creator and owner/);
+ assert.match(answer.payload.text,/OpenAI’s GPT-OSS 120B/);
+ assert.match(answer.payload.text,/Groq/);
+}
+for(const q of ['Who created OpenAI?', 'What does Urji mean?', 'Who am I?', 'What is Guta’s password?', 'Who founded Google?', 'Who is the owner of Microsoft?']){
+ assert.equal(urjiIdentityAnswer(q),null,q);
+}
+console.log('Multi-turn routing, bounded context, public-figure search, ownership attribution and privacy tests passed.');
 
 const owner=createOwnerHandler(async()=>{throw Error('No external requests expected')});
 async function ownerRequest(method,url,headers={}){const r=res();await owner({method,url,headers},r);return r}

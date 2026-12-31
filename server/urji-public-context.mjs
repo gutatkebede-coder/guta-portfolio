@@ -1,5 +1,18 @@
 // Deliberately limited to information already published on the portfolio.
 // No private application, family, financial, address, or account data.
+export const urjiIdentity = 'I’m Urji, the personal AI assistant created under the direction of Guta Teshome Kebede, my creator and owner. He conceived and directs the development of the Urji application for his portfolio. My underlying language model is OpenAI’s GPT-OSS 120B, served through Groq. I am an AI assistant, not Guta himself.';
+
+// Identity questions have a deterministic answer, independent of AI or web quota.
+export function urjiIdentityAnswer(question) {
+  const q = question.trim().replace(/[’‘]/g, "'").replace(/^urji[,!:\s]+(?=\S)/i, '').replace(/[?.!]+$/, '').trim();
+  if (isNameLanguageQuestion(question)) return null;
+  const subject = '(?:you|urji|urji ai|this (?:ai|assistant|chatbot)|this portfolio assistant)';
+  const roles = '(?:creator|owner|founder|developer|maker|author)(?:s)?(?: and (?:creator|owner|founder|developer|maker|author))?';
+  const isIdentity = /^(?:who (?:are|is) you|what are you|what(?:'s| is) your name|introduce yourself|are you guta|are you chatgpt|are you openai|who do you belong to|who is behind you|who is behind urji)$/i.test(q)
+    || new RegExp('^(?:who (?:created|made|built|developed|owns?|founded|designed|invented|runs?|operates?) (?:' + subject + ')|who (?:is|are) (?:your|the) ' + roles + '(?: of ' + subject + ')?|who(?:\'s| is) (?:your|the) ' + roles + '(?: of ' + subject + ')?|(?:your|urji\'s) ' + roles + '|who(?:\'s| is) ' + subject + '\'s ' + roles + ')$', 'i').test(q)
+    || /^(?:who (?:powers|trained) you|what (?:model|ai model|language model|llm|technology) (?:powers|runs|underlies|do you use|are you|is behind) (?:you|urji)?|what(?:'s| is) your (?:model|ai model|language model|llm)|which (?:model|ai model|language model|llm) (?:do you use|are you|powers you)|are you (?:made|created|owned|developed) by (?:guta(?: teshome(?: kebede)?)?|openai|groq))$/i.test(q);
+  return isIdentity ? urjiIdentity : null;
+}
 export const publicPortfolioFacts = {
   identity: {text:'Guta Teshome Kebede is based in Ethiopia, graduated from Salale University Special Secondary School in 2025, and focuses on mathematics, scientific computing, independent STEM research and accessible mathematics education.',section:'/about',label:'About Guta'},
   academics: {text:'His published academic record lists class rank 1/57, secondary-school GPA 96.415/100, national entrance examination score 537/600, and mathematics score 100/100.',section:'/honors',label:'Academic record'},
@@ -19,7 +32,7 @@ export const publicPortfolioFacts = {
   mission: {text:'His stated mission is to make rigorous mathematics useful and accessible, especially in communities with limited educational resources.',section:'/about',label:'About Guta'},
   contact: {text:'You can reach Guta through the public Contact page, which links his email guta.t.kebede@gmail.com, LinkedIn, GitHub, Telegram, Substack and Instagram. Urji can prepare an email draft, but nothing is sent automatically.',section:'/contact',label:'Contact Guta'},
   site: {text:'The portfolio presents Guta’s public profile, project case studies, honors, skills, research, academic brief and journey; it includes site-wide search. Display options include Light, Night and System themes plus Classic, Interactive, Animated and Cinematic experiences.',section:'/about',label:'About the portfolio'},
-  assistant: {text:'I’m Urji, an AI assistant on Guta’s portfolio, not Guta himself. I can answer questions using his published public information and help with general knowledge, writing, mathematics, coding, and web research.',section:'/about',label:'About Guta'},
+  assistant: {text:urjiIdentity+' I can help with general knowledge, writing, mathematics, coding, web research, or his published public profile.',section:'/about',label:'About Guta'},
 };
 export const publicPortfolioContext = 'PUBLIC PORTFOLIO RECORD:\n' + Object.entries(publicPortfolioFacts).map(([id,fact])=>`${id}: ${fact.text}`).join('\n');
 
@@ -50,6 +63,7 @@ export function isNameLanguageQuestion(question) {
 
 export function isPortfolioQuestion(question) {
   if (isNameLanguageQuestion(question)) return false;
+  if (urjiIdentityAnswer(question)) return true;
   const q = question.replace(/^urji(?:[,!:\s]+)(?=\S)/i, '');
   return /\b(?:guta(?:teshome)?|gutatkebede(?:-coder)?|urji|gtka(?: intelligence)?|gada[- ]?ethio|lucy mathematics club|this (?:website|site|portfolio)|your portfolio|his (?:honou?rs?|research|projects?|education|school|awards?|skills?|work|background|academic|achievements?|contact|email|name|github|linkedin)|(?:who|what) (?:are|is) you|what(?:'s| is) your name|how (?:can|do|may) i (?:contact|reach|email|message|collaborate with) (?:him|guta)|tell me (?:more )?about him|what (?:does|did|has) he)\b/i.test(q);
 }
