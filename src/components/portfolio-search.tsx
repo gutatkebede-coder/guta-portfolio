@@ -15,7 +15,7 @@ const pages: SearchEntry[] = [
   {title:'Skills',label:'Page',detail:'Technical skills and learning',path:'/skills'},
   {title:'Journey',label:'Page',detail:'Timeline and community leadership',path:'/journey'},
   {title:'Contact',label:'Page',detail:'Email, GitHub, LinkedIn and social profiles',path:'/contact'},
-  ...projects.map(p=>({title:p.title,label:'Project',detail:p.description+' '+p.contribution,path:'/projects#'+slug(p.title)})),
+  ...projects.map(p=>({title:p.title,label:'Project',detail:p.description+' '+p.contribution,path:'/projects/'+slug(p.title)})),
   ...honors.map(p=>({title:p.title,label:'Honor',detail:p.detail+' '+p.level+' '+p.year,path:'/honors#'+slug(p.title)})),
   ...researchInterests.map(p=>({title:p.title,label:'Research',detail:p.description,path:'/research#'+slug(p.title)}))
 ];
@@ -49,7 +49,8 @@ const PortfolioSearch: React.FC = () => {
     navigate(item.path);
   };
   const onSearchKey=(e:React.KeyboardEvent)=>{
-    if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+    if(e.key==='Escape'){e.preventDefault();dialog.current?.close();}
+    else if(e.key==='ArrowDown' || e.key==='ArrowUp'){
       e.preventDefault();
       setSelected(prev=>results.length ? (prev+(e.key==='ArrowDown'?1:-1)+results.length)%results.length : 0);
     } else if(e.key==='Enter' && results[selected]) {

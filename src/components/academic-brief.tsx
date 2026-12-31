@@ -34,7 +34,7 @@ const AcademicBrief: React.FC = () => (
           {projects.filter(p => p.featured).map(project => (
             <article className="brief-entry" key={project.title}>
               <div className="brief-entry-label"><span>{project.category}</span><span>{project.status}</span></div>
-              <h3><Link to={'/projects#' + slug(project.title)}>{project.title}</Link></h3>
+              <h3><Link to={'/projects/' + slug(project.title)}>{project.title}</Link></h3>
               <p>{project.description}</p>
               <p className="brief-contribution">{project.contribution}</p>
             </article>

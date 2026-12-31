@@ -15,6 +15,8 @@ import ScrollToTop from './components/scroll-to-top';
 import CinematicBackground from './components/cinematic-background';
 import PortfolioAssistant from './components/portfolio-assistant';
 import AcademicBrief from './components/academic-brief';
+import ProjectDetail from './components/project-detail';
+import './styles/project-stories.css';
 import './styles/academic-experience.css';
 
 const NotFound: React.FC = () => (
@@ -42,6 +44,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/brief" element={<AcademicBrief />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:projectId" element={<ProjectDetail />} />
           <Route path="/skills" element={<Skills />} />
           <Route path="/honors" element={<Honors />} />
           <Route path="/research" element={<Research />} />
