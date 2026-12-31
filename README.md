@@ -88,3 +88,13 @@ Urji is a unified AI assistant. It uses local public portfolio answers as an off
 Never put API keys in the repository, client-side code, a VITE-prefixed variable, or a chat transcript. Add them in Vercel project settings, using sensitive environment variables, then redeploy. Smart Urji uses the more capable Groq GPT-OSS 120B, available on the free plan, and its documented browser_search tool when needed. Lexical/name-meaning questions route to general research, even when they contain Guta or Urji. The two site names have academic Oromo lexical references whose factual text and links are rendered from a verified record; AI selects applicable entries. Questions about other language traditions use general web research. The legacy web-only API can optionally use Basic Tavily Search for up to three sources. Only provider-returned source metadata supplies link destinations. There are no automatic paid retries; missing sources return an honest unavailable response. Urji has one smart question box. Only the current question goes to Groq; portfolio questions use AI to select exact public-only facts without web tools; the server renders fixed verified facts rather than invented model prose, general questions may use browser search, and local portfolio answers remain available if AI is unavailable. Visitors see a privacy notice before sending. Never enter sensitive data. Provider terms and free quotas apply. The process-local request throttling is supplementary, not a distributed hard usage cap. Keep paid billing disabled to prevent overage charges. If provider quotas run out, Urji displays an unavailable message and the original portfolio chat continues to work. Disable the web feature at any time by setting the enabled variable to false and redeploying.
 
 Run non-network tests with `node scripts/test-portfolio-assistant.mjs` and `node scripts/test-urji-web.mjs`.
+
+### Urji conversational upgrade and owner verification
+The smart route accepts up to six recent sanitized conversation turns. Conversation stays in browser
+memory; no transcript database is used. The owner login button is enabled only when a dedicated
+GitHub OAuth app is configured on the canonical production site. Configure
+`URJI_GITHUB_CLIENT_ID`, `URJI_GITHUB_CLIENT_SECRET`, and a high-entropy server-only
+`URJI_OWNER_SESSION_SECRET` (at least 32 characters). Register the callback
+`https://gutateshome.vercel.app/api/urji-owner?action=callback` in GitHub. Only the verified
+owner account ID and GitHub login are accepted. No GitHub token is persisted, and the signed
+owner session grants no access to private data or administrative features.
